@@ -132,12 +132,12 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 
 ## Phase 2: change request (row 9)
 
-- [ ] P0.1 (X1–X5, P1–P7): On `change/phase-2`, copy `phase2-files/` (only `.env.example` replaced; `.env` untouched), update `.gitignore`, `AGENTS.md` (§14; stale lines corrected) and the three umbrella docs | Files: repo root, `AGENTS.md`, `specs/main-*.md` | Done when: committed; Phase 2 rows present; Phase 1 tests still green.
-- [ ] P0.2 (P1, P2): Show the exact `uv add langchain-qdrant langchain-text-splitters` commands and wait for approval; then add the packages | Files: `pyproject.toml`, `uv.lock` | Done when: approval given, packages installed and committed; no `langchain-community`, no `fastembed` without lead approval.
-- [ ] P0.3 (P2): You add the Phase 2 settings to the local `.env` | Files: `.env` (local) | Done when: settings present, `.env` not in git status.
-- [ ] P0.4 (P3): Implement `get_embeddings()`, `get_vector_client()` and the `rag` check | Files: `copilot/config.py` | Done when: `python -m copilot.config rag` prints the embedding length and "Qdrant OK"; no model created outside config.
-- [ ] P0.5 (P4, P6): Extend `tests/fakes.py` with `fake_embeddings()` and `memory_qdrant()`; write 3 offline setup tests | Files: `tests/fakes.py`, `tests/test_setup.py` | Done when: new tests green, no network, Phase 1 suite green.
-- [ ] P0.6: AI commits locally; you push, PR and merge; after merge you confirm so row 9 progress can be carried | Done when: PR merged and row 9 carried per AGENTS.md §10.
+- [x] P0.1 (X1–X5, P1–P7): On `change/phase-2`, copy `phase2-files/` (only `.env.example` replaced; `.env` untouched), update `.gitignore`, `AGENTS.md` (§14; stale lines corrected) and the three umbrella docs | Files: repo root, `AGENTS.md`, `specs/main-*.md` | Done when: committed; Phase 2 rows present; Phase 1 tests still green.
+- [x] P0.2 (P1, P2): Show the exact `uv add langchain-qdrant langchain-text-splitters` commands and wait for approval; then add the packages | Files: `pyproject.toml`, `uv.lock` | Done when: approval given, packages installed and committed; no `langchain-community`, no `fastembed` without lead approval.
+- [x] P0.3 (P2): You add the Phase 2 settings to the local `.env` | Files: `.env` (local) | Done when: settings present, `.env` not in git status.
+- [x] P0.4 (P3): Implement `get_embeddings()`, `get_vector_client()` and the `rag` check | Files: `copilot/config.py` | Done when: `python -m copilot.config rag` prints the embedding length and "Qdrant OK"; no model created outside config.
+- [x] P0.5 (P4, P6): Extend `tests/fakes.py` with `fake_embeddings()` and `memory_qdrant()`; write 3 offline setup tests | Files: `tests/fakes.py`, `tests/test_setup.py` | Done when: new tests green, no network, Phase 1 suite green.
+- [x] P0.6: AI commits locally; you push, PR and merge; after merge you confirm so row 9 progress can be carried | Done when: PR merged and row 9 carried per AGENTS.md §10.
 
 ## Phase 2: Feature 4, knowledge base (row 11)
 
