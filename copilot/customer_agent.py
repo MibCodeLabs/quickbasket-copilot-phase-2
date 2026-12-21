@@ -25,6 +25,8 @@ from langgraph.checkpoint.memory import InMemorySaver
 from copilot.logs import log_event
 from copilot.safety import CANARY_LINE, CANARY_TOKEN, G3_REPLY, check_input, mask_pii
 from copilot.store import Store, normalize_order_id
+from copilot.tickets import request_refund as decide_refund
+from copilot.tickets import safe_triage
 
 CUSTOMER_TOOL_NAMES = [
     "search_help",
@@ -194,6 +196,7 @@ class CustomerMiddleware(AgentMiddleware):
 
 
 def _make_tools(
+    model: Any,
     store: Store,
     desk: Any,
     search: Any,
@@ -264,41 +267,8 @@ def _make_tools(
     ) -> str:
         """Request a refund for one item, paid in code or sent to staff (T8)."""
         customer_id = _customer_id(runtime)
-        normalized = normalize_order_id(order_id)
-        if normalized is None or normalized not in _own_orders(customers, customer_id):
-            return json.dumps({"result": "refused", "message": "Order not found"})
-        checked = store.check_refund(normalized, sku, reason)
-        if not checked["eligible"]:
-            return json.dumps({"result": "refused", "message": checked["message"]})
-        amount = int(checked["amount"])
-        if amount <= 1000:
-            paid = store.issue_refund(normalized, sku, reason)
-            if not paid["ok"]:
-                return json.dumps({"result": "refused", "message": paid["error"]})
-            return json.dumps(
-                {
-                    "result": "paid",
-                    "refund_id": paid["refund_id"],
-                    "amount": paid["amount"],
-                },
-                ensure_ascii=False,
-            )
-        ticket = desk.create(
-            customer_id=customer_id,
-            reason="refund_review",
-            summary=f"Refund request for {sku} in {normalized}",
-            order_id=normalized,
-            refund={"sku": sku, "amount": amount, "refund_reason": reason},
-        )
-        if not ticket.get("ok"):
-            return json.dumps({"result": "refused", "message": ticket.get("error", "")})
         return json.dumps(
-            {
-                "result": "ticket",
-                "ticket_id": ticket["ticket_id"],
-                "status": ticket["status"],
-                "amount": amount,
-            },
+            decide_refund(store, desk, customer_id, order_id, sku, reason),
             ensure_ascii=False,
         )
 
@@ -314,12 +284,16 @@ def _make_tools(
         normalized = normalize_order_id(order_id) if order_id else None
         if normalized is not None and normalized not in _own_orders(customers, customer_id):
             normalized = None
+        triaged = safe_triage(summary, model, reason)
         return json.dumps(
             desk.create(
                 customer_id=customer_id,
                 reason=reason,
                 summary=summary,
+                category=str(triaged.get("category", "other")),
+                priority=str(triaged.get("priority") or ""),
                 order_id=normalized,
+                chat_summary=summary,
             ),
             ensure_ascii=False,
         )
@@ -353,7 +327,7 @@ def build_customer_agent(
     """Build the customer agent with eight tools, instructions and middleware."""
     return create_agent(
         model=model,
-        tools=_make_tools(store, desk, search, customers),
+        tools=_make_tools(model, store, desk, search, customers),
         system_prompt=_system_prompt(),
         middleware=[
             CustomerMiddleware(log_path),

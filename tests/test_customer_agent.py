@@ -62,7 +62,13 @@ def test_A3_customer_id_comes_only_from_session() -> None:
 
 def test_A4_exactly_eight_customer_tools() -> None:
     """The assistant exposes exactly the eight named tools."""
-    tools = _make_tools(Store(data_dir=str(DATA_DIR), today=TODAY), FakeTicketDesk(), FakeHelpSearch(), CUSTOMERS)
+    tools = _make_tools(
+        FakeChatModel(script=["Hello"]),
+        Store(data_dir=str(DATA_DIR), today=TODAY),
+        FakeTicketDesk(),
+        FakeHelpSearch(),
+        CUSTOMERS,
+    )
 
     assert CUSTOMER_TOOL_NAMES == EXPECTED_TOOLS
     assert [tool.name for tool in tools] == EXPECTED_TOOLS

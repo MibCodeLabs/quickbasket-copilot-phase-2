@@ -8,6 +8,7 @@ from __future__ import annotations
 import copy
 import json
 import re
+import sqlite3
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -62,7 +63,12 @@ def _display_phone(phone: str) -> str:
 class Store:
     """A store with its own orders, products, tickets and refunds (R18)."""
 
-    def __init__(self, data_dir: str | Path = "data", today: str | None = None) -> None:
+    def __init__(
+        self,
+        data_dir: str | Path = "data",
+        today: str | None = None,
+        db_path: str | None = None,
+    ) -> None:
         root = Path(data_dir)
         orders = json.loads((root / "orders.json").read_text(encoding="utf-8"))
         products = json.loads((root / "products.json").read_text(encoding="utf-8"))
@@ -84,6 +90,53 @@ class Store:
         self._tickets: list[dict[str, Any]] = []
         self._refunds: list[dict[str, Any]] = []
         self._refunded_lines: set[tuple[str, str]] = set()
+        self._db: sqlite3.Connection | None = None
+        if db_path is not None:
+            Path(db_path).parent.mkdir(parents=True, exist_ok=True)
+            self._db = sqlite3.connect(db_path, check_same_thread=False)
+            self._db.execute(
+                """CREATE TABLE IF NOT EXISTS refunds (
+                    refund_id TEXT PRIMARY KEY, order_id TEXT NOT NULL,
+                    sku TEXT NOT NULL, reason TEXT NOT NULL, amount INTEGER NOT NULL
+                )"""
+            )
+            self._db.execute(
+                """CREATE TABLE IF NOT EXISTS refunded_lines (
+                    order_id TEXT NOT NULL, sku TEXT NOT NULL,
+                    PRIMARY KEY (order_id, sku)
+                )"""
+            )
+            self._db.execute(
+                """CREATE TABLE IF NOT EXISTS store_tickets (
+                    ticket_id TEXT PRIMARY KEY, summary TEXT NOT NULL,
+                    category TEXT NOT NULL, priority TEXT NOT NULL, order_id TEXT
+                )"""
+            )
+            self._db.commit()
+            self._refunds = [
+                {
+                    "refund_id": row[0],
+                    "order_id": row[1],
+                    "sku": row[2],
+                    "reason": row[3],
+                    "amount": row[4],
+                }
+                for row in self._db.execute("SELECT * FROM refunds ORDER BY refund_id")
+            ]
+            self._refunded_lines = {
+                (row[0], row[1])
+                for row in self._db.execute("SELECT order_id, sku FROM refunded_lines")
+            }
+            self._tickets = [
+                {
+                    "ticket_id": row[0],
+                    "summary": row[1],
+                    "category": row[2],
+                    "priority": row[3],
+                    "order_id": row[4],
+                }
+                for row in self._db.execute("SELECT * FROM store_tickets ORDER BY ticket_id")
+            ]
 
     def _enrich_line(self, item: dict[str, Any]) -> dict[str, Any]:
         """Add the product's name and category and the line total to one item."""
@@ -180,6 +233,22 @@ class Store:
             }
         )
         self._refunded_lines.add((normalized, line["sku"].upper()))
+        if self._db is not None:
+            self._db.execute(
+                "INSERT INTO refunds VALUES (?, ?, ?, ?, ?)",
+                (
+                    refund_id,
+                    normalized,
+                    line["sku"],
+                    _normalize_reason(reason),
+                    result["amount"],
+                ),
+            )
+            self._db.execute(
+                "INSERT INTO refunded_lines VALUES (?, ?)",
+                (normalized, line["sku"].upper()),
+            )
+            self._db.commit()
         return {"ok": True, "refund_id": refund_id, "amount": result["amount"]}
 
     def create_ticket(
@@ -213,6 +282,12 @@ class Store:
                 "order_id": normalized,
             }
         )
+        if self._db is not None:
+            self._db.execute(
+                "INSERT INTO store_tickets VALUES (?, ?, ?, ?, ?)",
+                (ticket_id, summary, category, priority, normalized),
+            )
+            self._db.commit()
         return {"ok": True, "ticket_id": ticket_id}
 
     def list_tickets(self) -> list[dict[str, Any]]:

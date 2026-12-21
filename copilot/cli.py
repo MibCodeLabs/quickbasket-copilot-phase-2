@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
+from dotenv import load_dotenv
 from langchain_core.messages import AIMessage, HumanMessage
 from langgraph.types import Command
 from langsmith import Client
@@ -17,6 +19,7 @@ from copilot.config import get_embeddings, get_model, get_vector_client
 from copilot.knowledge import build_index
 from copilot.logs import log_event, summarize_logs
 from copilot.store import Store
+from copilot.tickets import TicketDesk, approve_refund_ticket, reject_refund_ticket
 from copilot.triage import triage_message
 
 DEFAULT_LOG = "logs/copilot.jsonl"
@@ -189,6 +192,46 @@ def rebuild_index() -> None:
     print(f"chunks: {outcome['chunks']}")
 
 
+def _db_path() -> str:
+    """Return the configured SQLite path for the ticket desk."""
+    load_dotenv()
+    return os.getenv("DB_PATH", "db/quickbasket.db").strip()
+
+
+def staff(
+    command: str,
+    ticket_id: str | None = None,
+    text: str | None = None,
+    status: str | None = None,
+) -> None:
+    """Run one staff desk command from the terminal (T11)."""
+    db = _db_path()
+    desk = TicketDesk(db_path=db)
+    store = Store(db_path=db)
+    if command == "tickets":
+        for ticket in desk.open_tickets():
+            print(
+                f"{ticket['ticket_id']} {ticket['priority']} {ticket['status']} "
+                f"{ticket['summary']}"
+            )
+        return
+    if ticket_id is None:
+        print("A ticket number is required.")
+        return
+    if command == "ticket":
+        ticket = desk.get(ticket_id)
+        print(json.dumps(ticket, ensure_ascii=False, indent=2) if ticket else "Ticket not found")
+    elif command == "reply":
+        desk.reply(ticket_id, text or "")
+        print(f"{ticket_id}: waiting_on_customer")
+    elif command == "status":
+        print(desk.set_status(ticket_id, status or ""))
+    elif command == "approve":
+        print(approve_refund_ticket(desk, store, ticket_id))
+    elif command == "reject":
+        print(reject_refund_ticket(desk, ticket_id, text or ""))
+
+
 def main(argv: list[str] | None = None) -> None:
     """Parse the `chat` and `logs` commands."""
     parser = argparse.ArgumentParser(prog="copilot")
@@ -199,6 +242,21 @@ def main(argv: list[str] | None = None) -> None:
     triage_command = commands.add_parser("triage")
     triage_command.add_argument("message")
     commands.add_parser("rebuild-index")
+    staff_command = commands.add_parser("staff")
+    staff_sub = staff_command.add_subparsers(dest="staff_command", required=True)
+    staff_sub.add_parser("tickets")
+    for name in ("ticket", "approve"):
+        sub = staff_sub.add_parser(name)
+        sub.add_argument("ticket_id")
+    reply_sub = staff_sub.add_parser("reply")
+    reply_sub.add_argument("ticket_id")
+    reply_sub.add_argument("text")
+    status_sub = staff_sub.add_parser("status")
+    status_sub.add_argument("ticket_id")
+    status_sub.add_argument("status")
+    reject_sub = staff_sub.add_parser("reject")
+    reject_sub.add_argument("ticket_id")
+    reject_sub.add_argument("reason")
     args = parser.parse_args(argv)
 
     if args.command == "chat":
@@ -209,6 +267,13 @@ def main(argv: list[str] | None = None) -> None:
         triage(args.message)
     elif args.command == "rebuild-index":
         rebuild_index()
+    elif args.command == "staff":
+        staff(
+            args.staff_command,
+            ticket_id=getattr(args, "ticket_id", None),
+            text=getattr(args, "text", None) or getattr(args, "reason", None),
+            status=getattr(args, "status", None),
+        )
 
 
 if __name__ == "__main__":
