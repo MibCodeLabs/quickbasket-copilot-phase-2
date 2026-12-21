@@ -1,7 +1,7 @@
 # Spec: Customer agent and backend
 
 - Feature: Phase 2 Feature 5 (A1 to A12)
-- Status: Checked
+- Status: Done
 - Spec folder: `specs/phase2-05-customer-agent/`
 
 > A spec says WHAT and WHY. Customer IDs, order IDs and names below are given made-up data used as examples in the acceptance criteria.
