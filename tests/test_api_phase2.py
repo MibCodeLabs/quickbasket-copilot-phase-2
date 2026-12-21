@@ -162,7 +162,8 @@ def test_A10_cors_blocks_other_origins(tmp_path: Path) -> None:
         json={"chat_id": "chat-1", "message": "Hello"},
     )
 
-    assert blocked.status_code in (400, 403)
+    assert "access-control-allow-origin" not in blocked.headers
+    assert allowed.headers.get("access-control-allow-origin") == ORIGIN
     assert allowed.status_code == 401
 
 

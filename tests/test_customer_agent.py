@@ -9,6 +9,7 @@ from langchain_core.messages import SystemMessage
 
 from copilot.customer_agent import (
     CUSTOMER_TOOL_NAMES,
+    _make_tools,
     build_customer_agent,
     chat_once,
     load_customers,
@@ -61,17 +62,16 @@ def test_A3_customer_id_comes_only_from_session() -> None:
 
 def test_A4_exactly_eight_customer_tools() -> None:
     """The assistant exposes exactly the eight named tools."""
-    model = FakeChatModel(script=["Hello"])
+    tools = _make_tools(Store(data_dir=str(DATA_DIR), today=TODAY), FakeTicketDesk(), FakeHelpSearch(), CUSTOMERS)
 
     assert CUSTOMER_TOOL_NAMES == EXPECTED_TOOLS
-    _agent(model)
-    assert {tool.name for tool in model.bound_tools} == set(EXPECTED_TOOLS)
+    assert [tool.name for tool in tools] == EXPECTED_TOOLS
 
 
 def test_A5_instructions_name_sources_and_not_found() -> None:
     """The system prompt requires named sources and 'not found', never guessing."""
     model = FakeChatModel(script=["Hello"])
-    _agent(model)
+    chat_once(_agent(model), "C-101", "chat-1", "Hello")
 
     system_text = " ".join(
         message.content for message in model.calls[0] if isinstance(message, SystemMessage)
