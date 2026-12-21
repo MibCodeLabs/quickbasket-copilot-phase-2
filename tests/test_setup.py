@@ -9,8 +9,10 @@ import pytest
 from langchain.agents import create_agent
 from langchain.tools import tool
 
-from copilot.config import get_model, store_today
-from tests.fakes import FakeChatModel
+from copilot.config import get_embeddings, get_model, get_vector_client, store_today
+from qdrant_client import QdrantClient
+from qdrant_client.models import Distance, VectorParams
+from tests.fakes import FakeChatModel, fake_embeddings, memory_qdrant
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 
@@ -63,3 +65,42 @@ def test_S7_c_settings_from_env(monkeypatch: pytest.MonkeyPatch) -> None:
     model = get_model()
 
     assert model is not None
+
+
+def test_P4_a_fake_embeddings_are_deterministic() -> None:
+    """The fake gives the same numbers for the same text, different for other text."""
+    embeddings = fake_embeddings()
+    first = embeddings.embed_query("How much is delivery?")
+    again = embeddings.embed_query("How much is delivery?")
+    other = embeddings.embed_query("Refund policy")
+
+    assert len(first) == 64
+    assert first == again
+    assert first != other
+
+
+def test_P4_b_memory_qdrant_is_usable() -> None:
+    """The in-memory Qdrant client can hold a collection without a server."""
+    client = memory_qdrant()
+    assert isinstance(client, QdrantClient)
+    client.create_collection(
+        collection_name="test_help",
+        vectors_config=VectorParams(size=64, distance=Distance.COSINE),
+    )
+    assert client.collection_exists("test_help")
+
+
+def test_P3_c_config_builds_embeddings_and_client(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """Phase 2 helpers read their settings from the environment, offline."""
+    monkeypatch.setenv("GOOGLE_API_KEY", "fake-key")
+    monkeypatch.setenv("EMBEDDING_MODEL", "gemini-embedding-001")
+    monkeypatch.setenv("EMBEDDING_DIM", "768")
+    monkeypatch.setenv("QDRANT_URL", "")
+    monkeypatch.setenv("QDRANT_PATH", str(tmp_path / "qdrant"))
+
+    embeddings = get_embeddings()
+    client = get_vector_client()
+
+    assert embeddings.model == "gemini-embedding-001"
+    assert embeddings.output_dimensionality == 768
+    assert isinstance(client, QdrantClient)
