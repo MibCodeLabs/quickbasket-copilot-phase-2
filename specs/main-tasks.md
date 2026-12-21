@@ -141,7 +141,7 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 
 ## Phase 2: Feature 4, knowledge base (row 11)
 
-- [ ] P4.1 (K1–K8): Branch `feature/phase2-04-knowledge-base`; write and check spec in `specs/phase2-04-knowledge-base/spec.md` with real help pages, 800-char boundaries and edge cases | Done when: Status Checked, committed, you checked it (No AI).
+- [x] P4.1 (K1–K8): Branch `feature/phase2-04-knowledge-base`; write and check spec in `specs/phase2-04-knowledge-base/spec.md` with real help pages, 800-char boundaries and edge cases | Done when: Status Checked, committed, you checked it (No AI).
 - [ ] P4.2a: Write plan with exact TECH-REQUIREMENTS-PHASE-2 §4 names | Done when: committed, no code.
 - [ ] P4.2b: Write ordered tasks, tests before code | Done when: committed, no code.
 - [ ] P4.3 (K1–K8): Write ≥8 failing `test_K…` tests with fake embeddings and in-memory Qdrant | Done when: red, committed.
