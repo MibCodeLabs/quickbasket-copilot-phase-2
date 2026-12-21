@@ -150,7 +150,7 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 
 ## Phase 2: Feature 5, customer agent and backend (row 12)
 
-- [ ] P5.1 (A1–A12): Branch `feature/phase2-05-customer-agent`; write and check spec | Done when: Status Checked, committed, you checked it.
+- [x] P5.1 (A1–A12): Branch `feature/phase2-05-customer-agent`; write and check spec | Done when: Status Checked, committed, you checked it.
 - [ ] P5.2a/P5.2b: Write plan and ordered tasks | Done when: committed, no code.
 - [ ] P5.3: Write ≥10 failing `test_A…` tests with the fake model and `TestClient` | Done when: red, committed.
 - [ ] P5.4: Implement `customer_agent.py` (8 tools, A5 instructions, per-chat memory, session context) and Phase 2 `api.py` endpoints | Done when: green; 401 without token; CORS; apology on tool error; no key in logs.
