@@ -17,7 +17,7 @@ Feature 5 **wires** `create_ticket` and `request_refund` to the injected desk in
 |---|---|---|
 | `copilot/customer_agent.py` | New | Customer loading, login check, context, eight tools, instructions, `build_customer_agent`, `chat_once`. |
 | `copilot/api.py` | Changed | `/api/*` endpoints, token sessions, CORS, rate and login limits, handover before the agent. Phase 1 endpoints stay. |
-| `tests/test_customer_agent.py`, `tests/test_api.py` | New/extended | At least 10 offline tests named `test_A…`. |
+| `tests/test_customer_agent.py`, `tests/test_api_phase2.py` | New | At least 10 offline tests named `test_A…`. |
 | `specs/phase2-05-customer-agent/{spec,plan,tasks}.md` | New | The feature's WHAT, HOW and ordered steps. |
 | `specs/main-spec.md`, `specs/main-tasks.md` | Changed | Stage cells and ticks; row 11 carry-over in its own commit. |
 
@@ -67,18 +67,18 @@ No screen in Feature 5. Proof is via FastAPI's `/docs`, `TestClient`, and direct
 
 | Test name | Checks criterion | Test file |
 |---|---|---|
-| `test_A1_a_login_returns_token_and_name` | A1 success | `tests/test_api.py` |
-| `test_A1_b_wrong_id_and_digits_share_message` | A1 indistinguishable failure | `tests/test_api.py` |
-| `test_A2_a_logout_invalidates_token` | A2 session end | `tests/test_api.py` |
-| `test_A2_b_chat_without_token_is_401` | A2, A10 | `tests/test_api.py` |
+| `test_A1_a_login_returns_token_and_name` | A1 success | `tests/test_api_phase2.py` |
+| `test_A1_b_wrong_id_and_digits_share_message` | A1 indistinguishable failure | `tests/test_api_phase2.py` |
+| `test_A2_a_logout_invalidates_token` | A2 session end | `tests/test_api_phase2.py` |
+| `test_A2_b_chat_without_token_is_401` | A2, A10 | `tests/test_api_phase2.py` |
 | `test_A3_customer_id_comes_only_from_session` | A3, A7 | `tests/test_customer_agent.py` |
 | `test_A4_exactly_eight_customer_tools` | A4 tool list | `tests/test_customer_agent.py` |
 | `test_A5_help_answer_names_source_and_not_found_offers_ticket` | A5 sources and refusal | `tests/test_customer_agent.py` |
-| `test_A6_chats_are_isolated_per_customer` | A6 memory, same chat ID | `tests/test_customer_agent.py`, `tests/test_api.py` |
+| `test_A6_chats_are_isolated_per_customer` | A6 memory, same chat ID | `tests/test_customer_agent.py`, `tests/test_api_phase2.py` |
 | `test_A7_other_customers_order_looks_unknown` | A7 identical answer | `tests/test_customer_agent.py` |
-| `test_A9_chat_reply_shape_with_ticket` | A9 sources and ticket | `tests/test_api.py` |
-| `test_A10_cors_allows_only_frontend_origin` | A10 CORS | `tests/test_api.py` |
-| `test_A11_tool_error_gives_apology_not_crash` | A11 error path | `tests/test_api.py` |
+| `test_A9_chat_reply_shape_with_ticket` | A9 sources and ticket | `tests/test_api_phase2.py` |
+| `test_A10_cors_allows_only_frontend_origin` | A10 CORS | `tests/test_api_phase2.py` |
+| `test_A11_tool_error_gives_apology_not_crash` | A11 error path | `tests/test_api_phase2.py` |
 
 All tests use `FakeChatModel`, the fake desk, `Store` with `tmp_path`, `HelpSearch` with fake embeddings and memory Qdrant, and `TestClient(create_app(...fakes...))`. Nothing calls Gemini, Qdrant Cloud or needs `.env`.
 

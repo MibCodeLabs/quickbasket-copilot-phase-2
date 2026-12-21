@@ -172,3 +172,82 @@ def fake_embeddings() -> DeterministicFakeEmbedding:
 def memory_qdrant() -> QdrantClient:
     """Return an in-memory Qdrant client for offline tests."""
     return QdrantClient(":memory:")
+
+
+class FakeTicketDesk:
+    """Minimal ticket desk for Feature 5 tool wiring tests."""
+
+    def __init__(self) -> None:
+        self.tickets: list[dict[str, Any]] = []
+
+    def create(
+        self,
+        customer_id: str,
+        reason: str,
+        summary: str,
+        category: str = "other",
+        priority: str | None = None,
+        order_id: str | None = None,
+        chat_summary: str = "",
+        refund: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        """Create one ticket for the given customer."""
+        ticket_id = f"T-{len(self.tickets) + 1:04d}"
+        self.tickets.append(
+            {
+                "ticket_id": ticket_id,
+                "customer_id": customer_id,
+                "reason": reason,
+                "summary": summary,
+                "status": "open",
+                "priority": priority or "normal",
+                "order_id": order_id,
+                "staff_reply": "",
+                "refund": refund,
+            }
+        )
+        return {"ok": True, "ticket_id": ticket_id, "status": "open", "existing": False}
+
+    def for_customer(self, customer_id: str) -> list[dict[str, Any]]:
+        """Return only the customer's public ticket fields."""
+        keys = ("ticket_id", "status", "summary", "order_id", "staff_reply")
+        return [
+            {key: ticket[key] for key in keys}
+            for ticket in self.tickets
+            if ticket["customer_id"] == customer_id
+        ]
+
+    def get(self, ticket_id: str) -> dict[str, Any] | None:
+        """Return one ticket by number, or None."""
+        return next((ticket for ticket in self.tickets if ticket["ticket_id"] == ticket_id), None)
+
+
+class FakeHelpSearch:
+    """Minimal help search that can also simulate an unreachable help centre."""
+
+    def __init__(
+        self,
+        response: dict[str, Any] | None = None,
+        error: str | None = None,
+    ) -> None:
+        self.response = response or {
+            "found": True,
+            "results": [
+                {
+                    "text": "Approved refunds reach you in 3 to 5 working days.",
+                    "source": "Refund policy › How refunds are paid",
+                    "file": "07-refund-policy.md",
+                    "score": 0.9,
+                }
+            ],
+            "error": None,
+        }
+        self.error = error
+        self.queries: list[str] = []
+
+    def search(self, query: str) -> dict[str, Any]:
+        """Record the query and return the scripted response, or raise."""
+        self.queries.append(query)
+        if self.error:
+            raise RuntimeError(self.error)
+        return self.response
