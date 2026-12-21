@@ -142,19 +142,19 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 ## Phase 2: Feature 4, knowledge base (row 11)
 
 - [x] P4.1 (K1–K8): Branch `feature/phase2-04-knowledge-base`; write and check spec in `specs/phase2-04-knowledge-base/spec.md` with real help pages, 800-char boundaries and edge cases | Done when: Status Checked, committed, you checked it (No AI).
-- [ ] P4.2a: Write plan with exact TECH-REQUIREMENTS-PHASE-2 §4 names | Done when: committed, no code.
-- [ ] P4.2b: Write ordered tasks, tests before code | Done when: committed, no code.
-- [ ] P4.3 (K1–K8): Write ≥8 failing `test_K…` tests with fake embeddings and in-memory Qdrant | Done when: red, committed.
+- [x] P4.2a: Write plan with exact TECH-REQUIREMENTS-PHASE-2 §4 names | Done when: committed, no code.
+- [x] P4.2b: Write ordered tasks, tests before code | Done when: committed, no code.
+- [x] P4.3 (K1–K8): Write ≥8 failing `test_K…` tests with fake embeddings and in-memory Qdrant | Done when: red, committed.
 - [x] P4.4: Implement `knowledge.py` and `rebuild-index` | Done when: green; rebuild idempotent; search gives 3 chunks with source/score; "not found" below cutoff; Qdrant failure handled.
 - [x] P4.5: Try by hand — rebuild twice and run the 4 searches from Part 5 | Done when: results match; commit; you PR/merge; carry row 9 progress if not already done.
 
 ## Phase 2: Feature 5, customer agent and backend (row 12)
 
-- [ ] P5.1 (A1–A12): Branch `feature/phase2-05-customer-agent`; write and check spec | Done when: Status Checked, committed, you checked it.
+- [x] P5.1 (A1–A12): Branch `feature/phase2-05-customer-agent`; write and check spec | Done when: Status Checked, committed, you checked it.
 - [ ] P5.2a/P5.2b: Write plan and ordered tasks | Done when: committed, no code.
-- [ ] P5.3: Write ≥10 failing `test_A…` tests with the fake model and `TestClient` | Done when: red, committed.
-- [ ] P5.4: Implement `customer_agent.py` (8 tools, A5 instructions, per-chat memory, session context) and Phase 2 `api.py` endpoints | Done when: green; 401 without token; CORS; apology on tool error; no key in logs.
-- [ ] P5.5: Try by hand — 5 messages from Part 5 plus status code without a token | Done when: results match; commit; you PR/merge; carry row 11 progress.
+- [x] P5.3: Write ≥10 failing `test_A…` tests with the fake model and `TestClient` | Done when: red, committed.
+- [x] P5.4: Implement `customer_agent.py` (8 tools, A5 instructions, per-chat memory, session context) and Phase 2 `api.py` endpoints | Done when: green; 401 without token; CORS; apology on tool error; no key in logs.
+- [x] P5.5: Try by hand — 5 messages from Part 5 plus status code without a token | Done when: results match; commit; you PR/merge; carry row 11 progress.
 
 ## Phase 2: Feature 6, tickets and handover (row 13)
 
