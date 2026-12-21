@@ -1,7 +1,7 @@
 # Spec: Tickets, handover and staff desk
 
 - Feature: Phase 2 Feature 6 (T1 to T13, X2 to X4)
-- Status: Checked
+- Status: Done
 - Spec folder: `specs/phase2-06-tickets/`
 
 > A spec says WHAT and WHY. Customer IDs, orders and amounts below are given made-up data used as examples in the acceptance criteria.
