@@ -45,6 +45,8 @@ LANGSMITH_AGENT_ID=quickbasket
 LANGSMITH_AGENT_ENVIRONMENT=local
 ```
 
+Capture two screenshots for answer-sheet Part E: one blocked attack and one refund chat, with made-up data only and no key visible.
+
 ## Guardrails
 - Before the model: empty, over-long and jailbreak messages are blocked with the exact G3 reply; three blocks create one high-priority ticket.
 - Around the model: personal data is masked on input and output; a leaked canary reply is replaced; model calls are capped at 8 per turn.
