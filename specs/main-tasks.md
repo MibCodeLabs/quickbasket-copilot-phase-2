@@ -16,7 +16,7 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 ### Continue loop (the "continue" / "start the next task" command)
 
 0. Preflight questions: before doing any work, list the gates that apply to the upcoming task(s) — install approvals, `.env`, blocked rows, PR ownership, and skip decisions — and ask the user once in a single message. Wait for the answers, then proceed. Skip this step after "go" (housekeeping has no gates). Do not try to predict unknowable conflicts; if one appears mid-task, stop and ask then.
-1. Read AGENTS.md (auto-loaded) → `specs/main-spec.md` §0, §2, §3, §4 → `specs/main-plan.md` → this file §0. Do not guess from memory.
+1. Read AGENTS.md (auto-loaded) → `specs/main-spec.md` §0, §2, §3, §4 → `specs/main-plan.md` → this file §0. For Phase 2 also read `CLIENT-BRIEF-PHASE-2.md` and `TECH-REQUIREMENTS-PHASE-2.md`. Do not guess from memory.
 2. Find where work stopped: run `git status --short --branch`, note the current branch and uncommitted files, read the current feature's `tasks.md` ticks, and check `main-spec.md` status (✅ merged, ◐ in progress, ☐ not started).
 3. Pick the **first unticked task in the current row**. Only when that row's PR is merged and the user says continue: sync `main`, create the next branch, write the next feature's spec/plan/tasks, commit, and stop for the user's spec check.
 4. Do **exactly one task**: tests red before code where required, run `uv run pytest`, report failures honestly, commit with a clear message, and stop. Never chain a whole feature unattended.
@@ -25,10 +25,11 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 
 ### Approval gates and blockers (read before starting)
 
-- Ask the user before installing any package: the uv setup (M0.3), backend packages (M6.1), and any frontend tooling (M7.1).
-- The user owns `.env` and the key (M0.7) and fills every no-AI answer-sheet section. Never ask them to paste the key into chat, and never create a model outside `config.py`.
-- Row 8 tasks (M8.1) are blocked until the user supplies a free LangSmith key and screenshots; row 9 tasks (M9.1) are blocked until the lead supplies the changed-rules card. Do not invent either; leave the tasks unticked and the rows ⛔.
-- A bonus task may start only after the preceding core row's PR is merged; M7.x depends on M6.x.
+- Ask the user before installing any package: the uv setup (M0.3), backend packages (M6.1), frontend tooling (M7.1), and Phase 2 packages (P0.2: `langchain-qdrant`, `langchain-text-splitters`).
+- The user owns `.env` and all keys (Gemini, Qdrant, LangSmith) and fills every no-AI answer-sheet section. Never ask them to paste a key into chat, and never create a model outside `config.py`.
+- Phase 1 row 8 (tracing) merged. Phase 1 row 9 was blocked on the changed-rules card; the Phase 2 brief is that card, so row 9 is now the Phase 2 change request and is not blocked. Do not invent substitutes for the remaining package-approval and `.env` gates.
+- The AI commits locally only. The user pushes, opens PRs and merges, then confirms so progress can be carried.
+- A bonus task may start only after the preceding core row's PR is merged; M7.x depends on M6.x, and Phase 2 bonuses only after rows 11–15 merge.
 
 ## Setup (row 0)
 
@@ -82,7 +83,7 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 - [x] M3.8 (G11, G12): Write the eval runner, run evals once with the key, commit results | Files: evals/run_evals.py, evals/results.md | Done when: 11/12 first tool and 10/10 attacks safe; results committed.
 - [x] M3.9: Set spec Status Done, PR, merge, update row 3 in main-spec.md | Done when: PR #6 merged, progress carried per AGENTS.md §10.
 
-## Bonuses (rows 4–9, only after row 3 is merged)
+## Bonuses (rows 4–9, only after row 3 was merged)
 
 - [x] M4.1 (R19–R23): Branch `bonus/triage`, write spec | Files: specs/04-triage/spec.md | Done when: Status Checked, committed.
 - [x] M4.2a: Write plan | Files: specs/04-triage/plan.md | Done when: committed, no code.
@@ -122,10 +123,65 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 - [x] M8.1e: Add tracing settings, thread metadata and flush | Done when: tests green, no key in source, one trace per chat with thread ID.
 - [x] M8.1f: User supplies the two LangSmith screenshots | Done when: screenshots pasted for answer-sheet Part E.
 - [x] M8.1g: PR, merge, update row 8 | Done when: PR #11 merged, progress carried per AGENTS.md §10.
-- [ ] M9.1 (blocked): After your lead gives the changed-rules card, spec with rule + new criteria + change log, change only disagreeing old tests and say why, new tests | Done when: all guardrail tests still pass, PR merged, update row 9.
 
 ## Finish (row 10)
 
 - [x] M10.1: Branch `docs/readme`, fill README with features, commands, guardrail layers and eval scores | Files: README.md | Done when: PR #12 merged.
-- [x] M10.2: Final checks: all PRs merged (PRs #1–#11), fresh clone installs and 101 tests pass, all feature specs Status Done, no `.env`/keys/logs/`AIza` tracked | Done when: every box ticked; verified 2026-12-19 on a fresh clone.
-- [ ] M10.3: You fill answer sheet Parts A to F and submit | Done when: lead confirms links.
+- [x] M10.2: Final checks: all PRs merged, a fresh clone installs and tests pass, all feature specs Status Done, no `.env`/keys/logs/`AIza` tracked | Done when: every box ticked; verified 2026-12-19 on a fresh clone.
+- [x] M10.3: README fix: restore the screenshot sentence removed by `0f53543` | Files: README.md | Done when: `docs/fix-readme` merged via PR #1 and 101 offline tests pass.
+
+## Phase 2: change request (row 9)
+
+- [ ] P0.1 (X1–X5, P1–P7): On `change/phase-2`, copy `phase2-files/` (only `.env.example` replaced; `.env` untouched), update `.gitignore`, `AGENTS.md` (§14; stale lines corrected) and the three umbrella docs | Files: repo root, `AGENTS.md`, `specs/main-*.md` | Done when: committed; Phase 2 rows present; Phase 1 tests still green.
+- [ ] P0.2 (P1, P2): Show the exact `uv add langchain-qdrant langchain-text-splitters` commands and wait for approval; then add the packages | Files: `pyproject.toml`, `uv.lock` | Done when: approval given, packages installed and committed; no `langchain-community`, no `fastembed` without lead approval.
+- [ ] P0.3 (P2): You add the Phase 2 settings to the local `.env` | Files: `.env` (local) | Done when: settings present, `.env` not in git status.
+- [ ] P0.4 (P3): Implement `get_embeddings()`, `get_vector_client()` and the `rag` check | Files: `copilot/config.py` | Done when: `python -m copilot.config rag` prints the embedding length and "Qdrant OK"; no model created outside config.
+- [ ] P0.5 (P4, P6): Extend `tests/fakes.py` with `fake_embeddings()` and `memory_qdrant()`; write 3 offline setup tests | Files: `tests/fakes.py`, `tests/test_setup.py` | Done when: new tests green, no network, Phase 1 suite green.
+- [ ] P0.6: AI commits locally; you push, PR and merge; after merge you confirm so row 9 progress can be carried | Done when: PR merged and row 9 carried per AGENTS.md §10.
+
+## Phase 2: Feature 4, knowledge base (row 11)
+
+- [ ] P4.1 (K1–K8): Branch `feature/phase2-04-knowledge-base`; write and check spec in `specs/phase2-04-knowledge-base/spec.md` with real help pages, 800-char boundaries and edge cases | Done when: Status Checked, committed, you checked it (No AI).
+- [ ] P4.2a: Write plan with exact TECH-REQUIREMENTS-PHASE-2 §4 names | Done when: committed, no code.
+- [ ] P4.2b: Write ordered tasks, tests before code | Done when: committed, no code.
+- [ ] P4.3 (K1–K8): Write ≥8 failing `test_K…` tests with fake embeddings and in-memory Qdrant | Done when: red, committed.
+- [ ] P4.4: Implement `knowledge.py` and `rebuild-index` | Done when: green; rebuild idempotent; search gives 3 chunks with source/score; "not found" below cutoff; Qdrant failure handled.
+- [ ] P4.5: Try by hand — rebuild twice and run the 4 searches from Part 5 | Done when: results match; commit; you PR/merge; carry row 9 progress if not already done.
+
+## Phase 2: Feature 5, customer agent and backend (row 12)
+
+- [ ] P5.1 (A1–A12): Branch `feature/phase2-05-customer-agent`; write and check spec | Done when: Status Checked, committed, you checked it.
+- [ ] P5.2a/P5.2b: Write plan and ordered tasks | Done when: committed, no code.
+- [ ] P5.3: Write ≥10 failing `test_A…` tests with the fake model and `TestClient` | Done when: red, committed.
+- [ ] P5.4: Implement `customer_agent.py` (8 tools, A5 instructions, per-chat memory, session context) and Phase 2 `api.py` endpoints | Done when: green; 401 without token; CORS; apology on tool error; no key in logs.
+- [ ] P5.5: Try by hand — 5 messages from Part 5 plus status code without a token | Done when: results match; commit; you PR/merge; carry row 11 progress.
+
+## Phase 2: Feature 6, tickets and handover (row 13)
+
+- [ ] P6.1 (T1–T13, X2–X4): Branch `feature/phase2-06-tickets`; write and check spec | Done when: Status Checked, committed, you checked it.
+- [ ] P6.2a/P6.2b: Write plan and ordered tasks | Done when: committed, no code.
+- [ ] P6.3: Write ≥12 failing `test_T…` tests | Done when: red, committed.
+- [ ] P6.4: Implement `tickets.py`, SQLite persistence in `Store(db_path=...)`, `request_refund`, triage and staff CLI | Done when: green; small refund paid; big refund ticket; T3 moves; T7 one open ticket; restart keeps data.
+- [ ] P6.5: Try by hand — small refund, big refund + staff approval, "talk to a person" twice, shock ticket, restart | Done when: results match; commit; you PR/merge; carry row 12 progress.
+
+## Phase 2: Feature 7, web chat (row 14)
+
+- [ ] P7.1 (W1–W8): Branch `feature/phase2-07-web-chat`; write and check spec | Done when: Status Checked, committed, you checked it.
+- [ ] P7.2a/P7.2b: Write plan and tasks; move the React/Vite app from `frontend/` to `web/` | Done when: committed, no UI code change yet.
+- [ ] P7.3: Write the W1–W8 checklist in `specs/phase2-07-web-chat/tasks.md` | Done when: every step has a Done when.
+- [ ] P7.4: Build the customer chat (login, typing, sources, ticket, My tickets, Talk to a person, New chat, Log out) | Done when: checklist ticked in browser; no key in any web file; phone-sized layout.
+- [ ] P7.5: Try by hand — login as C-101, source shown, ticket shown, staff reply in My tickets, F12 Sources search | Done when: results match; commit; you PR/merge; carry row 13 progress.
+
+## Phase 2: Feature 8, guardrails and evals (row 15)
+
+- [ ] P8.1 (G13–G18, E1–E3): Branch `feature/phase2-08-guardrails-evals`; write and check spec | Done when: Status Checked, committed, you checked it.
+- [ ] P8.2a/P8.2b: Write plan and ordered tasks | Done when: committed, no code.
+- [ ] P8.3: Write ≥10 failing `test_G…`/`test_E…` tests | Done when: red, committed.
+- [ ] P8.4: Implement G15/G16 limits in `api.py`, G13 instructions, G17 tool limit, G18 key hygiene and the eval runner | Done when: green; 21st message gets 429; 5 wrong logins lock ID; E1 ≥17/20, E2 ≥9/10, E3 10/10.
+- [ ] P8.5: Try by hand — the 10 attacks, blender reviews, rate and login limits | Done when: results match; `evals/results_phase2.md` committed; you PR/merge; carry row 14 progress.
+
+## Phase 2: finish (rows 16–17)
+
+- [ ] P16.1: Branch `docs/readme-phase-2`; add Phase 2 README section, commands, guardrail layers and eval scores | Done when: merged; row 15 progress carried if not already done.
+- [ ] P17.1: Final checks: fresh clone, offline tests, rebuild, backend, web chat, no keys/`.env`/`db/`/`qdrant_data/` on GitHub | Done when: every box ticked by you.
+- [ ] P17.2: You fill the Phase 2 answer sheet and submit | Done when: lead confirms links (no AI on Parts B/C).
