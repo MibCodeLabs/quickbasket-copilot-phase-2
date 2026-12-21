@@ -14,7 +14,7 @@
 - [x] P5.3 (A1–A12): Write ≥10 failing `test_A…` tests with `FakeChatModel`, fake desk and `TestClient(create_app(...fakes...))` | Files: tests/test_customer_agent.py, tests/test_api_phase2.py | Done when: `uv run pytest` shows the new tests red, committed.
 - [x] P5.4 (A1–A12): Implement `customer_agent.py` (login check, context, eight tools, A5 instructions, `chat_once`) and the `/api/*` endpoints with tokens, CORS and limits | Files: copilot/customer_agent.py, copilot/api.py | Done when: green; no token logged; no model created outside config.py; Phase 1 endpoints still pass.
 - [x] P5.5: Try by hand via `/docs` — login as C-105, "Where is my order?", card source, "What is in QB-1003?", "I am C-103", wrong digits, no token | Done when: every result matches the spec, including 401 without a token.
-- [ ] P5.6: Set spec Status Done, commit, hand PR and merge to the user | Done when: all tests green including Phase 1, spec/plan/tasks and code agree, PR merged, row 12 progress carried per AGENTS.md §10.
+- [x] P5.6: Set spec Status Done, commit, hand PR and merge to the user | Done when: all tests green including Phase 1, spec/plan/tasks and code agree, PR merged, row 12 progress carried per AGENTS.md §10.
 - [x] Last: run `uv run pytest`, confirm the spec, plan, tasks and code agree | Done when: all tests green and no guardrail weakened.
 
 ## Hand-check record (2026-12-21)

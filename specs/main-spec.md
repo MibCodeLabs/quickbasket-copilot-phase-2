@@ -45,8 +45,8 @@ Legend: ☐ Not started · ◐ In progress · ✅ Done (PR merged) · ⛔ Blocke
 | 9 | Phase 2 change request (X1–X5, setup) | change commits (no feature spec folder) | `change/phase-2` | X1–X5, P1–P7 | ✓ | ✓ | ✓ | ✓ | ✓ | [PR #2](https://github.com/MibCodeLabs/quickbasket-copilot-phase-2/pull/2) | ✅ Done (PR #2 merged) |
 | 10 | README | repo root `README.md` | `docs/readme` | Part 9 of the assignment | ✓ | ✓ | ✓ | ✓ | ✓ | [PR #12](https://github.com/MibCodeLabs/quickbasket-copilot/pull/12) | ✅ Done (PR #12 merged) |
 | 11 | Help centre knowledge base (F4) | `specs/phase2-04-knowledge-base/` | `feature/phase2-04-knowledge-base` | K1–K8 | Done | ✓ | ✓ | ✓ | ✓ | [PR #3](https://github.com/MibCodeLabs/quickbasket-copilot-phase-2/pull/3) | ✅ Done (PR #3 merged) |
-| 12 | Customer agent and backend (F5) | `specs/phase2-05-customer-agent/` | `feature/phase2-05-customer-agent` | A1–A12 | Done | ✓ | ✓ | ✓ | ✓ | not open | ☐ Not started |
-| 13 | Tickets and handover (F6) | `specs/phase2-06-tickets/` | `feature/phase2-06-tickets` | T1–T13, X2–X4 | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started |
+| 12 | Customer agent and backend (F5) | `specs/phase2-05-customer-agent/` | `feature/phase2-05-customer-agent` | A1–A12 | Done | ✓ | ✓ | ✓ | ✓ | [PR #4](https://github.com/MibCodeLabs/quickbasket-copilot-phase-2/pull/4) | ✅ Done (PR #4 merged) |
+| 13 | Tickets and handover (F6) | `specs/phase2-06-tickets/` | `feature/phase2-06-tickets` | T1–T13, X2–X4 | Done | ✓ | ✓ | ✓ | ✓ | not open | ☐ Not started |
 | 14 | Customer web chat (F7) | `specs/phase2-07-web-chat/` | `feature/phase2-07-web-chat` | W1–W8 | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started |
 | 15 | Guardrails and evals (F8) | `specs/phase2-08-guardrails-evals/` | `feature/phase2-08-guardrails-evals` | G13–G18, E1–E3 | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started |
 | 16 | Phase 2 README and results | repo root `README.md`, `evals/results_phase2.md` | `docs/readme-phase-2` | Assignment Part 7, E1–E3 | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started |
@@ -58,7 +58,7 @@ Notes on the table:
 - **Approval gates:** ask before installing any package (row 0 uv setup; row 9 `langchain-qdrant` and `langchain-text-splitters`). The user owns `.env` and all keys (Gemini, Qdrant, LangSmith) and fills every no-AI answer-sheet section; never ask them to paste a key into chat. The user also owns push, PRs and merges; the AI commits locally only.
 - The assignment numbers bonuses 1–6 in a different order (triage, change card, backend, frontend, tracing, GitHub check). The `#` column here is the **build order we agreed**, while the folder numbers follow it, so nothing is ambiguous.
 - `A1` means the AGENTS.md checklist from Part 5.1 of the assignment.
-- Phase 1 rows 0–8 and 10 are ✅; Phase 1 row 9 was repurposed as the Phase 2 change request and is now ✅; Phase 2 row 11 is ✅, while rows 12–17 remain ☐ until their PRs merge. Progress is updated truthfully as each PR merges.
+- Phase 1 rows 0–8 and 10 are ✅; Phase 1 row 9 was repurposed as the Phase 2 change request and is now ✅; Phase 2 rows 11 and 12 are ✅, while rows 13–17 remain ☐ until their PRs merge. Progress is updated truthfully as each PR merges.
 
 ## 3. Shared quality rules (every feature must follow)
 
@@ -182,3 +182,4 @@ Phase 1 tool inputs are fixed: `get_order(order_id)`, `find_products(query)`, `c
 - 2026-12-21 (row 9): the Phase 2 brief supplied the changed-rules card; Phase 1 row 9 was repurposed as the Phase 2 change request and set ☐, and Phase 2 rows 11–17 were added. No Phase 2 PR has merged yet.
 - 2026-12-21 (row 9): the Phase 2 change request merged via [PR #2](https://github.com/MibCodeLabs/quickbasket-copilot-phase-2/pull/2); progress carried into `feature/phase2-04-knowledge-base` per AGENTS.md §10 after that branch's spec, plan and tasks commits.
 - 2026-12-21 (row 11): the help centre knowledge base merged via [PR #3](https://github.com/MibCodeLabs/quickbasket-copilot-phase-2/pull/3); progress carried into `feature/phase2-05-customer-agent` per AGENTS.md §10 after that branch's spec, plan and tasks commits.
+- 2026-12-21 (row 12): the customer agent and backend merged via [PR #4](https://github.com/MibCodeLabs/quickbasket-copilot-phase-2/pull/4); progress carried into `feature/phase2-06-tickets` per AGENTS.md §10 after that branch's spec, plan and tasks commits.

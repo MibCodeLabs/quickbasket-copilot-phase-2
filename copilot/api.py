@@ -30,7 +30,7 @@ from copilot.logs import log_event, summarize_logs
 from copilot.store import Store
 
 try:
-    from copilot.tickets import detect_handover
+    from copilot.tickets import detect_handover, safe_triage
 except ImportError:  # Feature 6 supplies the real handover detector
     from copilot.triage import LEGAL_WORDS, SAFETY_WORDS
 
@@ -61,6 +61,17 @@ except ImportError:  # Feature 6 supplies the real handover detector
         if _has_phrase(text, _HUMAN_PHRASES):
             return "asked_for_human"
         return None
+
+    def safe_triage(text: str, model: Any, reason: str) -> dict[str, Any]:
+        """Fallback triage until Feature 6 provides the real helper."""
+        return {
+            "category": "other",
+            "priority": {"safety": "urgent", "legal": "high"}.get(reason, "normal"),
+            "language": "mixed",
+            "order_id": None,
+            "summary": " ".join(text.split())[:120],
+            "needs_human": False,
+        }
 
 
 class ChatRequest(BaseModel):
@@ -165,7 +176,11 @@ def create_app(
             allow_headers=["*"],
         )
 
-    active_store = store if store is not None else Store()
+    active_store = (
+        store
+        if store is not None
+        else Store(db_path=_setting("DB_PATH", "db/quickbasket.db"))
+    )
     active_customers = customers if customers is not None else load_customers()
     agents: dict[str, Any] = {}
     pending: dict[str, Any] = {}
@@ -358,10 +373,14 @@ def create_app(
         ticket: dict[str, str] | None = None
         reason = detect_handover(request.message)
         if reason:
+            triaged = safe_triage(request.message, _model(), reason)
             created = _get_desk().create(
                 customer_id=customer_id,
                 reason=reason,
                 summary=request.message[:200],
+                category=str(triaged.get("category", "other")),
+                priority=str(triaged.get("priority") or ""),
+                chat_summary=request.message,
             )
             if created.get("ok"):
                 ticket = {

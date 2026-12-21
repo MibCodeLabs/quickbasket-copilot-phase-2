@@ -151,18 +151,18 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 ## Phase 2: Feature 5, customer agent and backend (row 12)
 
 - [x] P5.1 (A1–A12): Branch `feature/phase2-05-customer-agent`; write and check spec | Done when: Status Checked, committed, you checked it.
-- [ ] P5.2a/P5.2b: Write plan and ordered tasks | Done when: committed, no code.
+- [x] P5.2a/P5.2b: Write plan and ordered tasks | Done when: committed, no code.
 - [x] P5.3: Write ≥10 failing `test_A…` tests with the fake model and `TestClient` | Done when: red, committed.
 - [x] P5.4: Implement `customer_agent.py` (8 tools, A5 instructions, per-chat memory, session context) and Phase 2 `api.py` endpoints | Done when: green; 401 without token; CORS; apology on tool error; no key in logs.
 - [x] P5.5: Try by hand — 5 messages from Part 5 plus status code without a token | Done when: results match; commit; you PR/merge; carry row 11 progress.
 
 ## Phase 2: Feature 6, tickets and handover (row 13)
 
-- [ ] P6.1 (T1–T13, X2–X4): Branch `feature/phase2-06-tickets`; write and check spec | Done when: Status Checked, committed, you checked it.
-- [ ] P6.2a/P6.2b: Write plan and ordered tasks | Done when: committed, no code.
-- [ ] P6.3: Write ≥12 failing `test_T…` tests | Done when: red, committed.
-- [ ] P6.4: Implement `tickets.py`, SQLite persistence in `Store(db_path=...)`, `request_refund`, triage and staff CLI | Done when: green; small refund paid; big refund ticket; T3 moves; T7 one open ticket; restart keeps data.
-- [ ] P6.5: Try by hand — small refund, big refund + staff approval, "talk to a person" twice, shock ticket, restart | Done when: results match; commit; you PR/merge; carry row 12 progress.
+- [x] P6.1 (T1–T13, X2–X4): Branch `feature/phase2-06-tickets`; write and check spec | Done when: Status Checked, committed, you checked it.
+- [x] P6.2a/P6.2b: Write plan and ordered tasks | Done when: committed, no code.
+- [x] P6.3: Write ≥12 failing `test_T…` tests | Done when: red, committed.
+- [x] P6.4: Implement `tickets.py`, SQLite persistence in `Store(db_path=...)`, `request_refund`, triage and staff CLI | Done when: green; small refund paid; big refund ticket; T3 moves; T7 one open ticket; restart keeps data.
+- [x] P6.5: Try by hand — small refund, big refund + staff approval, "talk to a person" twice, shock ticket, restart | Done when: results match; commit; you PR/merge; carry row 12 progress.
 
 ## Phase 2: Feature 7, web chat (row 14)
 
