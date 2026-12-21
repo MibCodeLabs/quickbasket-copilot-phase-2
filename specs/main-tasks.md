@@ -145,8 +145,8 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 - [ ] P4.2a: Write plan with exact TECH-REQUIREMENTS-PHASE-2 §4 names | Done when: committed, no code.
 - [ ] P4.2b: Write ordered tasks, tests before code | Done when: committed, no code.
 - [ ] P4.3 (K1–K8): Write ≥8 failing `test_K…` tests with fake embeddings and in-memory Qdrant | Done when: red, committed.
-- [ ] P4.4: Implement `knowledge.py` and `rebuild-index` | Done when: green; rebuild idempotent; search gives 3 chunks with source/score; "not found" below cutoff; Qdrant failure handled.
-- [ ] P4.5: Try by hand — rebuild twice and run the 4 searches from Part 5 | Done when: results match; commit; you PR/merge; carry row 9 progress if not already done.
+- [x] P4.4: Implement `knowledge.py` and `rebuild-index` | Done when: green; rebuild idempotent; search gives 3 chunks with source/score; "not found" below cutoff; Qdrant failure handled.
+- [x] P4.5: Try by hand — rebuild twice and run the 4 searches from Part 5 | Done when: results match; commit; you PR/merge; carry row 9 progress if not already done.
 
 ## Phase 2: Feature 5, customer agent and backend (row 12)
 

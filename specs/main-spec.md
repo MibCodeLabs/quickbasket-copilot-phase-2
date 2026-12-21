@@ -44,7 +44,7 @@ Legend: ☐ Not started · ◐ In progress · ✅ Done (PR merged) · ⛔ Blocke
 | 8 | Tracing (bonus 5) | `specs/08-tracing/` | `bonus/tracing` | `.env.example` LangSmith settings | Done | ✓ | ✓ | ✓ | ✓ | [PR #11](https://github.com/MibCodeLabs/quickbasket-copilot/pull/11) | ✅ Done (PR #11 merged) |
 | 9 | Phase 2 change request (X1–X5, setup) | change commits (no feature spec folder) | `change/phase-2` | X1–X5, P1–P7 | ✓ | ✓ | ✓ | ✓ | ✓ | [PR #2](https://github.com/MibCodeLabs/quickbasket-copilot-phase-2/pull/2) | ✅ Done (PR #2 merged) |
 | 10 | README | repo root `README.md` | `docs/readme` | Part 9 of the assignment | ✓ | ✓ | ✓ | ✓ | ✓ | [PR #12](https://github.com/MibCodeLabs/quickbasket-copilot/pull/12) | ✅ Done (PR #12 merged) |
-| 11 | Help centre knowledge base (F4) | `specs/phase2-04-knowledge-base/` | `feature/phase2-04-knowledge-base` | K1–K8 | Checked | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started |
+| 11 | Help centre knowledge base (F4) | `specs/phase2-04-knowledge-base/` | `feature/phase2-04-knowledge-base` | K1–K8 | Checked | ✓ | ✓ | ✓ | ✓ | not open | ☐ Not started |
 | 12 | Customer agent and backend (F5) | `specs/phase2-05-customer-agent/` | `feature/phase2-05-customer-agent` | A1–A12 | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started |
 | 13 | Tickets and handover (F6) | `specs/phase2-06-tickets/` | `feature/phase2-06-tickets` | T1–T13, X2–X4 | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started |
 | 14 | Customer web chat (F7) | `specs/phase2-07-web-chat/` | `feature/phase2-07-web-chat` | W1–W8 | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started |

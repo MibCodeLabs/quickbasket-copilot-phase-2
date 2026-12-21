@@ -1,7 +1,7 @@
 # Spec: Help centre knowledge base
 
 - Feature: Phase 2 Feature 4 (K1 to K8)
-- Status: Checked
+- Status: Done
 - Spec folder: `specs/phase2-04-knowledge-base/`
 
 > A spec says WHAT and WHY. Do not write code, file names or libraries here. Page and file names below are given data used as examples in the acceptance criteria.
