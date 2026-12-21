@@ -142,9 +142,9 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 ## Phase 2: Feature 4, knowledge base (row 11)
 
 - [x] P4.1 (K1–K8): Branch `feature/phase2-04-knowledge-base`; write and check spec in `specs/phase2-04-knowledge-base/spec.md` with real help pages, 800-char boundaries and edge cases | Done when: Status Checked, committed, you checked it (No AI).
-- [ ] P4.2a: Write plan with exact TECH-REQUIREMENTS-PHASE-2 §4 names | Done when: committed, no code.
-- [ ] P4.2b: Write ordered tasks, tests before code | Done when: committed, no code.
-- [ ] P4.3 (K1–K8): Write ≥8 failing `test_K…` tests with fake embeddings and in-memory Qdrant | Done when: red, committed.
+- [x] P4.2a: Write plan with exact TECH-REQUIREMENTS-PHASE-2 §4 names | Done when: committed, no code.
+- [x] P4.2b: Write ordered tasks, tests before code | Done when: committed, no code.
+- [x] P4.3 (K1–K8): Write ≥8 failing `test_K…` tests with fake embeddings and in-memory Qdrant | Done when: red, committed.
 - [x] P4.4: Implement `knowledge.py` and `rebuild-index` | Done when: green; rebuild idempotent; search gives 3 chunks with source/score; "not found" below cutoff; Qdrant failure handled.
 - [x] P4.5: Try by hand — rebuild twice and run the 4 searches from Part 5 | Done when: results match; commit; you PR/merge; carry row 9 progress if not already done.
 

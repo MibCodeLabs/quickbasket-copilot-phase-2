@@ -13,7 +13,7 @@
 - [x] P4.3 (K1–K8): Write ≥8 failing `test_K…` tests with `fake_embeddings()` and `memory_qdrant()` | Files: tests/test_knowledge.py | Done when: `uv run pytest` shows the new tests red, committed.
 - [x] P4.4 (K1–K8): Implement `load_help_pages`, `split_pages`, `build_index`, `HelpSearch.search` and the `rebuild-index` CLI command | Files: copilot/knowledge.py, copilot/cli.py | Done when: all knowledge tests green; no model created outside config.py.
 - [x] P4.5: Run the four hand checks from Part 5 (rebuild twice; delivery fee; Roman Urdu refund; "shop in Lahore") | Files: — | Done when: results match the spec and no guardrail was weakened.
-- [ ] P4.6: Set spec Status Done, commit, hand PR and merge to the user | Done when: all tests green including Phase 1, spec/plan/tasks and code agree, PR merged, row 11 progress carried per AGENTS.md §10.
+- [x] P4.6: Set spec Status Done, commit, hand PR and merge to the user | Done when: all tests green including Phase 1, spec/plan/tasks and code agree, PR merged, row 11 progress carried per AGENTS.md §10.
 - [x] Last: run `uv run pytest`, confirm the spec, plan, tasks and code agree | Done when: all tests green and no guardrail weakened.
 
 ## Hand-check record (2026-12-21)
