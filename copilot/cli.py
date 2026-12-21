@@ -13,7 +13,8 @@ from langgraph.types import Command
 from langsmith import Client
 
 from copilot.agent import _trace_config, build_agent
-from copilot.config import get_model
+from copilot.config import get_embeddings, get_model, get_vector_client
+from copilot.knowledge import build_index
 from copilot.logs import log_event, summarize_logs
 from copilot.store import Store
 from copilot.triage import triage_message
@@ -181,6 +182,13 @@ def triage(message: str) -> None:
         print(f"{key}: {value}")
 
 
+def rebuild_index() -> None:
+    """Rebuild the help index and print the page and chunk counts (K5)."""
+    outcome = build_index(get_vector_client(), get_embeddings())
+    print(f"pages: {outcome['pages']}")
+    print(f"chunks: {outcome['chunks']}")
+
+
 def main(argv: list[str] | None = None) -> None:
     """Parse the `chat` and `logs` commands."""
     parser = argparse.ArgumentParser(prog="copilot")
@@ -190,6 +198,7 @@ def main(argv: list[str] | None = None) -> None:
     logs_command.add_argument("--last", type=int, default=None)
     triage_command = commands.add_parser("triage")
     triage_command.add_argument("message")
+    commands.add_parser("rebuild-index")
     args = parser.parse_args(argv)
 
     if args.command == "chat":
@@ -198,6 +207,8 @@ def main(argv: list[str] | None = None) -> None:
         logs(last=args.last)
     elif args.command == "triage":
         triage(args.message)
+    elif args.command == "rebuild-index":
+        rebuild_index()
 
 
 if __name__ == "__main__":
