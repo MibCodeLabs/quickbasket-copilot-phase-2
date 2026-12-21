@@ -160,7 +160,7 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 
 - [x] P6.1 (T1–T13, X2–X4): Branch `feature/phase2-06-tickets`; write and check spec | Done when: Status Checked, committed, you checked it.
 - [ ] P6.2a/P6.2b: Write plan and ordered tasks | Done when: committed, no code.
-- [ ] P6.3: Write ≥12 failing `test_T…` tests | Done when: red, committed.
+- [x] P6.3: Write ≥12 failing `test_T…` tests | Done when: red, committed.
 - [ ] P6.4: Implement `tickets.py`, SQLite persistence in `Store(db_path=...)`, `request_refund`, triage and staff CLI | Done when: green; small refund paid; big refund ticket; T3 moves; T7 one open ticket; restart keeps data.
 - [ ] P6.5: Try by hand — small refund, big refund + staff approval, "talk to a person" twice, shock ticket, restart | Done when: results match; commit; you PR/merge; carry row 12 progress.
 
