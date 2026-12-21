@@ -3,14 +3,20 @@
 from __future__ import annotations
 
 import os
+import sys
 
 from dotenv import load_dotenv
 from langchain.chat_models import init_chat_model
 from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.rate_limiters import InMemoryRateLimiter
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
+from qdrant_client import QdrantClient
 
 DEFAULT_STORE_TODAY = "2026-12-21"
 DEFAULT_REQUESTS_PER_MINUTE = 6
+DEFAULT_EMBEDDING_MODEL = "gemini-embedding-001"
+DEFAULT_EMBEDDING_DIM = 768
+DEFAULT_QDRANT_PATH = "qdrant_data"
 MAX_RETRIES = 3
 
 
@@ -28,6 +34,16 @@ def _requests_per_minute() -> float:
     except ValueError:
         return float(DEFAULT_REQUESTS_PER_MINUTE)
     return value if value > 0 else float(DEFAULT_REQUESTS_PER_MINUTE)
+
+
+def _embedding_dim() -> int:
+    """Return the configured embedding size, or 768 when it is invalid."""
+    raw = _setting("EMBEDDING_DIM", str(DEFAULT_EMBEDDING_DIM))
+    try:
+        value = int(raw)
+    except ValueError:
+        return DEFAULT_EMBEDDING_DIM
+    return value if value > 0 else DEFAULT_EMBEDDING_DIM
 
 
 def store_today() -> str:
@@ -71,8 +87,67 @@ def get_model() -> BaseChatModel:
     )
 
 
-def main() -> None:
-    """Make one real model call, or print why it cannot be made."""
+def get_embeddings() -> GoogleGenerativeAIEmbeddings:
+    """Build the embedding model named in the Phase 2 settings.
+
+    The model and API key come only from the environment. The size is
+    `EMBEDDING_DIM` (768 for Gemini). No task type is set: LangChain marks
+    pages and questions correctly.
+
+    Raises:
+        ValueError: If the API key or the embedding model name is missing.
+    """
+    api_key = _setting("GOOGLE_API_KEY")
+    if not api_key:
+        raise ValueError(
+            "GOOGLE_API_KEY is missing. Copy .env.example to .env and add your key."
+        )
+    model_name = _setting("EMBEDDING_MODEL", DEFAULT_EMBEDDING_MODEL)
+    if not model_name:
+        raise ValueError(
+            "EMBEDDING_MODEL is missing. Copy .env.example to .env and set it."
+        )
+    return GoogleGenerativeAIEmbeddings(
+        model=model_name,
+        api_key=api_key,
+        output_dimensionality=_embedding_dim(),
+    )
+
+
+def get_vector_client() -> QdrantClient:
+    """Build the Qdrant client from the settings.
+
+    With `QDRANT_URL` set, use the cloud cluster and `QDRANT_API_KEY`.
+    Otherwise use the local `QDRANT_PATH` folder. No key is written to code.
+    """
+    url = _setting("QDRANT_URL")
+    if url:
+        return QdrantClient(url=url, api_key=_setting("QDRANT_API_KEY") or None)
+    return QdrantClient(path=_setting("QDRANT_PATH", DEFAULT_QDRANT_PATH))
+
+
+def rag() -> None:
+    """Make one real embedding and check the configured Qdrant store."""
+    try:
+        vector = get_embeddings().embed_query("QuickBasket copilot ready.")
+    except Exception as exc:
+        print(f"Embedding error: {exc}")
+        return
+    print(len(vector))
+    try:
+        get_vector_client().get_collections()
+    except Exception as exc:
+        print(f"Qdrant error: {exc}")
+        return
+    print("Qdrant OK")
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Check the chat model, or run the Phase 2 `rag` check."""
+    args = sys.argv[1:] if argv is None else argv
+    if args and args[0] == "rag":
+        rag()
+        return
     try:
         model = get_model()
     except (ValueError, ImportError) as exc:

@@ -12,10 +12,12 @@ from langchain_core.callbacks import (
     AsyncCallbackManagerForLLMRun,
     CallbackManagerForLLMRun,
 )
+from langchain_core.embeddings import DeterministicFakeEmbedding
 from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.messages import AIMessage, BaseMessage
 from langchain_core.outputs import ChatGeneration, ChatResult
 from pydantic import Field, PrivateAttr
+from qdrant_client import QdrantClient
 
 
 class _FakeStructuredOutput:
@@ -160,3 +162,13 @@ class FakeChatModel(BaseChatModel):
 
 
 ScriptedFakeChatModel = FakeChatModel
+
+
+def fake_embeddings() -> DeterministicFakeEmbedding:
+    """Return LangChain's deterministic fake embeddings for offline tests."""
+    return DeterministicFakeEmbedding(size=64)
+
+
+def memory_qdrant() -> QdrantClient:
+    """Return an in-memory Qdrant client for offline tests."""
+    return QdrantClient(":memory:")
