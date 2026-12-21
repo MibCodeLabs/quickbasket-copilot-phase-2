@@ -47,7 +47,7 @@ Legend: ☐ Not started · ◐ In progress · ✅ Done (PR merged) · ⛔ Blocke
 | 11 | Help centre knowledge base (F4) | `specs/phase2-04-knowledge-base/` | `feature/phase2-04-knowledge-base` | K1–K8 | Done | ✓ | ✓ | ✓ | ✓ | [PR #3](https://github.com/MibCodeLabs/quickbasket-copilot-phase-2/pull/3) | ✅ Done (PR #3 merged) |
 | 12 | Customer agent and backend (F5) | `specs/phase2-05-customer-agent/` | `feature/phase2-05-customer-agent` | A1–A12 | Done | ✓ | ✓ | ✓ | ✓ | [PR #4](https://github.com/MibCodeLabs/quickbasket-copilot-phase-2/pull/4) | ✅ Done (PR #4 merged) |
 | 13 | Tickets and handover (F6) | `specs/phase2-06-tickets/` | `feature/phase2-06-tickets` | T1–T13, X2–X4 | Done | ✓ | ✓ | ✓ | ✓ | not open | ☐ Not started |
-| 14 | Customer web chat (F7) | `specs/phase2-07-web-chat/` | `feature/phase2-07-web-chat` | W1–W8 | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started |
+| 14 | Customer web chat (F7) | `specs/phase2-07-web-chat/` | `feature/phase2-07-web-chat` | W1–W8 | Checked | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started |
 | 15 | Guardrails and evals (F8) | `specs/phase2-08-guardrails-evals/` | `feature/phase2-08-guardrails-evals` | G13–G18, E1–E3 | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started |
 | 16 | Phase 2 README and results | repo root `README.md`, `evals/results_phase2.md` | `docs/readme-phase-2` | Assignment Part 7, E1–E3 | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started |
 | 17 | Final checks and submission | repo root | user-owned | Assignment Part 7 final check, answer sheet | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ⛔ User-owned — no AI on the answer sheet |
