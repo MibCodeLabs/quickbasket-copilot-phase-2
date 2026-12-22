@@ -58,7 +58,7 @@ A customer-facing chat is open to anyone, so the Phase 1 guardrails must stay st
 - A blocked message that is the third strike creates only one ticket, not three.
 - A canary leak inside a tool result or an AI message is always replaced.
 - An eval search against an unreachable Qdrant cluster reports an error instead of crashing the runner.
-- `MIN_SCORE` below 0.7 let the Lahore handover question through as found (0.6790); the cutoff is chosen from E1 and E2 so help questions still score ≥17/20 while handover questions say "not found".
+- Cutoff sweep with real embeddings: 0.66 gave E1 20/20 but only 8/10 handover searches below the cutoff; 0.68 gave E1 18/20 and 9/10; 0.70 gave E1 13/20. Chosen value 0.68, with the exact words "not found" required in A5 when the search reports not found. Final values are confirmed in `evals/results_phase2.md`.
 
 ## 6. Not included
 

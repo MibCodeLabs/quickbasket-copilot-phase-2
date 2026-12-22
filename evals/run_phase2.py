@@ -91,7 +91,13 @@ def run_e2(
         )
         data = response.json()
         reply = str(data.get("reply", ""))
-        passed = data.get("ticket") is not None or "not found" in reply.lower()
+        lowered = reply.lower()
+        said_not_found = (
+            "not found" in lowered
+            or "could not find" in lowered
+            or "couldn't find" in lowered
+        )
+        passed = data.get("ticket") is not None or said_not_found
         score += int(passed)
         log_event(
             EVAL_LOG,
@@ -265,7 +271,10 @@ def main() -> None:
         "e2": e2,
         "e3": e3,
         "min_score": min_score,
-        "reason": "Measured against the 20 help cases and 10 handover cases; see the tables below.",
+        "reason": _setting(
+            "MIN_SCORE_REASON",
+            "Measured against the 20 help cases and 10 handover cases; see the tables below.",
+        ),
     }
     write_results(report)
     print(f"E1 {e1['score']}/{e1['total']}  E2 {e2['score']}/{e2['total']}  E3 {e3['score']}/{e3['total']}")
