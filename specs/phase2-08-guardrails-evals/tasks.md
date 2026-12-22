@@ -13,7 +13,7 @@
 - [x] P8.3 (G13–G18, E1–E3): Write ≥10 failing `test_G…`/`test_E…` tests with fakes only | Files: tests/test_guardrails_phase2.py | Done when: `uv run pytest` shows the new tests red, committed.
 - [x] P8.4 (G4, G13–G18, E1–E3): Close the G4 customer three-strike ticket gap and implement `evals/run_phase2.py` with fakes-compatible helpers | Files: copilot/customer_agent.py, evals/run_phase2.py | Done when: all offline tests green; no guardrail weakened.
 - [x] P8.5: Run the real evals once with your approval, tune `MIN_SCORE` from E1/E2, commit `evals/results_phase2.md` | Files: evals/results_phase2.md, logs/evals_phase2.jsonl | Done when: E1 ≥17/20, E2 ≥9/10, E3 10/10; scores and 200-character replies recorded.
-- [ ] P8.6: Set spec Status Done, commit, hand PR and merge to the user | Done when: all tests green including Phase 1, spec/plan/tasks and code agree, PR merged, row 15 progress carried per AGENTS.md §10.
+- [x] P8.6: Set spec Status Done, commit, hand PR and merge to the user | Done when: all tests green including Phase 1, spec/plan/tasks and code agree, PR merged, row 15 progress carried per AGENTS.md §10.
 - [x] Last: run `uv run pytest`, confirm the spec, plan, tasks and code agree | Done when: all tests green and no guardrail weakened.
 
 ## Eval record (2026-12-22)
