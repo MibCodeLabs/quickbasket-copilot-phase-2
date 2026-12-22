@@ -215,6 +215,13 @@ def staff(
                 f"{ticket['summary']}"
             )
         return
+    if command == "overdue":
+        for ticket in desk.overdue_tickets():
+            print(
+                f"{ticket['ticket_id']} {ticket['priority']} due {ticket['due_at']} "
+                f"{ticket['summary']}"
+            )
+        return
     if ticket_id is None:
         print("A ticket number is required.")
         return
@@ -245,6 +252,7 @@ def main(argv: list[str] | None = None) -> None:
     staff_command = commands.add_parser("staff")
     staff_sub = staff_command.add_subparsers(dest="staff_command", required=True)
     staff_sub.add_parser("tickets")
+    staff_sub.add_parser("overdue")
     for name in ("ticket", "approve"):
         sub = staff_sub.add_parser(name)
         sub.add_argument("ticket_id")

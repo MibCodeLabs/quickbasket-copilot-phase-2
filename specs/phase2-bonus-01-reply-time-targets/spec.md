@@ -1,7 +1,7 @@
 # Spec: Reply-time targets by priority
 
 - Feature: Phase 2 bonus 5 (row 18)
-- Status: Checked
+- Status: Done
 - Spec folder: `specs/phase2-bonus-01-reply-time-targets/`
 
 > A spec says WHAT and WHY. The existing T11 staff ordering ("urgent first, then oldest first") must stay unchanged for hidden tests; this bonus adds a separate SLA view.

@@ -61,6 +61,7 @@ def test_S2_b_resolved_and_closed_excluded() -> None:
     first = desk.create("C-101", "safety", "Urgent", priority="urgent", created_at="2026-12-20T10:00:00")
     second = desk.create("C-103", "legal", "Closed", priority="urgent", created_at="2026-12-20T10:00:00")
     desk.set_status(first["ticket_id"], "resolved")
+    desk.set_status(second["ticket_id"], "resolved")
     desk.set_status(second["ticket_id"], "closed")
 
     assert desk.overdue_tickets(now=datetime(2026, 12, 22, 12, 0)) == []
@@ -70,7 +71,7 @@ def test_S3_a_more_overdue_first() -> None:
     """Among overdue tickets, the earliest due time comes first."""
     desk = TicketDesk(":memory:")
     desk.create("C-101", "not_found", "Normal", priority="normal", created_at="2026-12-21T09:40:00")
-    desk.create("C-103", "safety", "Urgent", priority="urgent", created_at="2026-12-22T10:55:00")
+    desk.create("C-103", "safety", "Urgent", priority="urgent", created_at="2026-12-22T09:55:00")
 
     overdue = desk.overdue_tickets(now=datetime(2026, 12, 22, 11, 0))
 
