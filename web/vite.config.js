@@ -7,6 +7,7 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
+      '/api': 'http://127.0.0.1:8000',
       '/chat': 'http://127.0.0.1:8000',
       '/approve': 'http://127.0.0.1:8000',
       '/tickets': 'http://127.0.0.1:8000',

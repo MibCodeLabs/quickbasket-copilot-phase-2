@@ -29,7 +29,7 @@ function freshThread() {
   return crypto.randomUUID()
 }
 
-export default function App() {
+export default function StaffDesk() {
   const [thread_id, setThreadId] = useState(freshThread)
   const [text, setText] = useState('')
   const [messages, setMessages] = useState([])

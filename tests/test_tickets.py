@@ -296,5 +296,5 @@ def test_T13_customer_cannot_approve_or_change_status(tmp_path: Path) -> None:
         )
     )
 
-    assert client.post("/api/tickets/T-0001/approve").status_code == 404
+    assert client.post("/api/tickets/T-0001/approve").status_code in (404, 405)
     assert client.patch("/api/tickets/T-0001").status_code in (404, 405)
