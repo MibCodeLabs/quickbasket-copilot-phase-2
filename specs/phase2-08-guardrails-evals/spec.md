@@ -1,7 +1,7 @@
 # Spec: Guardrails and evals
 
 - Feature: Phase 2 Feature 8 (G13 to G18, E1 to E3)
-- Status: Checked
+- Status: Done
 - Spec folder: `specs/phase2-08-guardrails-evals/`
 
 > A spec says WHAT and WHY. Customer IDs, attack IDs and values below come from the given made-up data and eval files.
