@@ -13,7 +13,7 @@
 - [x] P6.3 (T1–T13): Write ≥12 failing `test_T…`/`test_X…` tests with `TicketDesk(":memory:")`, `tmp_path` SQLite and the scripted fake | Files: tests/test_tickets.py | Done when: `uv run pytest` shows the new tests red, committed.
 - [x] P6.4 (T1–T13, X2–X4): Implement `tickets.py`, `Store(db_path=...)`, real desk wiring in the customer agent and API, and the `staff` CLI commands | Files: copilot/tickets.py, copilot/store.py, copilot/customer_agent.py, copilot/api.py, copilot/cli.py | Done when: green; Phase 1 G8 unchanged; no model created outside config.py.
 - [x] P6.5: Try by hand — small refund, large refund plus staff approval, "talk to a person" twice, shock ticket, restart | Done when: every result matches the spec.
-- [ ] P6.6: Set spec Status Done, commit, hand PR and merge to the user | Done when: all tests green including Phase 1, spec/plan/tasks and code agree, PR merged, row 13 progress carried per AGENTS.md §10.
+- [x] P6.6: Set spec Status Done, commit, hand PR and merge to the user | Done when: all tests green including Phase 1, spec/plan/tasks and code agree, PR merged, row 13 progress carried per AGENTS.md §10.
 - [x] Last: run `uv run pytest`, confirm the spec, plan, tasks and code agree | Done when: all tests green and no guardrail weakened.
 
 ## Hand-check record (2026-12-21)
