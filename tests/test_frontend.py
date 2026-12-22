@@ -24,6 +24,7 @@ def _source_files() -> list[Path]:
         SRC / "App.jsx",
         SRC / "CustomerChat.jsx",
         SRC / "StaffDesk.jsx",
+        SRC / "StaffWeb.jsx",
         SRC / "styles.css",
     ]
 
@@ -75,7 +76,7 @@ def test_frontend_has_no_secret_or_provider_call() -> None:
     """No key, env secret or model-provider call reaches the browser."""
     for path in _source_files():
         text = _read(path)
-        for token in ("GOOGLE_API_KEY", "AIza", "import.meta.env", "genai", ".env"):
+        for token in ("GOOGLE_API_KEY", "AIza", "import.meta.env", "genai", ".env", "STAFF_PASSWORD"):
             assert token not in text, f"{token} found in {path}"
 
 
@@ -94,3 +95,20 @@ def test_frontend_stream_tokens() -> None:
     customer = _read(SRC / "CustomerChat.jsx")
     for token in ("/api/chat/stream", "ReadableStream", "event: step", "chunk", "done"):
         assert token in customer
+
+
+def test_frontend_staff_web_tokens() -> None:
+    """The staff web view has login, list, overdue view, detail and decisions."""
+    staff_web = _read(SRC / "StaffWeb.jsx")
+    for token in (
+        "/api/staff/login",
+        "/api/staff/tickets",
+        "/api/staff/reply",
+        "/api/staff/status",
+        "/api/staff/approve",
+        "/api/staff/reject",
+        "Overdue first",
+        "staff_reply",
+        "internal_note",
+    ):
+        assert token in staff_web
