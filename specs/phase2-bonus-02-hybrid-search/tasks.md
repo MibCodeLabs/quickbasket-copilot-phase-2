@@ -12,7 +12,7 @@
 - [x] B2.3 (H1–H5): Write ≥6 failing `test_H…` tests with fakes only | Files: tests/test_hybrid_search.py | Done when: `uv run pytest` shows the new tests red, committed.
 - [x] B2.4 (H1–H4): Implement keyword scoring and hybrid ranking inside `HelpSearch._search_chunks` | Files: copilot/knowledge.py | Done when: all tests green; Phase 2 contract and 0.68 cutoff behaviour preserved.
 - [x] B2.5 (H5): Run the real E1 comparison (vector-only vs hybrid) and append results to `evals/results_phase2.md` | Files: evals/compare_hybrid.py, evals/results_phase2.md | Done when: both E1 scores and the difference are recorded.
-- [ ] B2.6: Set spec Status Done, commit, hand PR and merge to the user | Done when: all tests green, PR merged, row 19 progress carried per AGENTS.md §10.
+- [x] B2.6: Set spec Status Done, commit, hand PR and merge to the user | Done when: all tests green, PR merged, row 19 progress carried per AGENTS.md §10.
 - [x] Last: run `uv run pytest`, confirm the spec, plan, tasks and code agree | Done when: all tests green and no guardrail weakened.
 
 ## E1 comparison record (2026-12-22)

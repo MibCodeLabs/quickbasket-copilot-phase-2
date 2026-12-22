@@ -180,6 +180,13 @@ ul {
   color: #5d6d7e;
 }
 
+.steps {
+  margin: 0.4rem 0;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: #2c6cb0;
+}
+
 @media (max-width: 600px) {
   .layout {
     padding: 0.5rem;

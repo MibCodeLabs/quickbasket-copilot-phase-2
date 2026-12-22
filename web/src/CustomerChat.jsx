@@ -3,7 +3,7 @@ import { useState } from 'react'
 // Every request goes to our backend through the same-origin dev proxy.
 const API = {
   login: '/api/login',
-  chat: '/api/chat',
+  stream: '/api/chat/stream',
   tickets: '/api/tickets',
   logout: '/api/logout',
 }
@@ -33,6 +33,8 @@ export default function CustomerChat() {
   const [chatId, setChatId] = useState(freshChatId)
   const [text, setText] = useState('')
   const [messages, setMessages] = useState([])
+  const [steps, setSteps] = useState([])
+  const [streamReply, setStreamReply] = useState('')
   const [busy, setBusy] = useState(false)
   const [tickets, setTickets] = useState([])
   const [showTickets, setShowTickets] = useState(false)
@@ -61,25 +63,69 @@ export default function CustomerChat() {
     setBusy(true)
     setError('')
     setText('')
+    setSteps([])
+    setStreamReply('')
     setMessages((old) => [...old, { role: 'customer', text: clean }])
     try {
-      const result = await request(
-        API.chat,
-        { chat_id: chatId, message: clean },
-        session.token,
-      )
+      const response = await fetch(API.stream, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${session.token}`,
+          Accept: 'text/event-stream',
+        },
+        body: JSON.stringify({ chat_id: chatId, message: clean }),
+      })
+      if (!response.ok) {
+        const payload = await response.json().catch(() => ({}))
+        throw new Error(payload.detail || 'Request failed')
+      }
+      if (!response.body || !(response.body instanceof ReadableStream)) {
+        throw new Error('Streaming is unavailable')
+      }
+
+      // Handles "event: step", "event: chunk" and "event: done".
+      const reader = response.body.getReader()
+      const decoder = new TextDecoder()
+      let buffer = ''
+      let done = null
+      let reply = ''
+      while (true) {
+        const { value, done: finished } = await reader.read()
+        if (finished) break
+        buffer += decoder.decode(value, { stream: true })
+        const blocks = buffer.split('\n\n')
+        buffer = blocks.pop() || ''
+        for (const block of blocks) {
+          const lines = block.split('\n')
+          const name = lines.find((line) => line.startsWith('event: '))?.slice(7).trim() || ''
+          const raw = lines.find((line) => line.startsWith('data: '))?.slice(6).trim() || '{}'
+          const payload = JSON.parse(raw)
+          if (name === 'step') {
+            setSteps((old) => [...old, `Using ${payload.tool}`])
+          } else if (name === 'chunk') {
+            reply += payload.text
+            setStreamReply(reply)
+          } else if (name === 'done') {
+            done = payload
+          }
+        }
+      }
+      const final = done || { reply, sources: [], ticket: null }
       setMessages((old) => [
         ...old,
         {
           role: 'assistant',
-          text: result.reply,
-          sources: result.sources || [],
-          ticket: result.ticket || null,
+          text: final.reply,
+          sources: final.sources || [],
+          ticket: final.ticket || null,
         },
       ])
     } catch (err) {
       setError(err.message || String(err))
     } finally {
+      setSteps([])
+      setStreamReply('')
       setBusy(false)
     }
   }
@@ -98,6 +144,8 @@ export default function CustomerChat() {
   function newChat() {
     setChatId(freshChatId())
     setMessages([])
+    setSteps([])
+    setStreamReply('')
     setError('')
   }
 
@@ -109,6 +157,8 @@ export default function CustomerChat() {
     }
     setSession(null)
     setMessages([])
+    setSteps([])
+    setStreamReply('')
     setTickets([])
     setShowTickets(false)
     setCustomerId('')
@@ -182,6 +232,14 @@ export default function CustomerChat() {
               )}
             </div>
           ))}
+          {steps.length > 0 && (
+            <p className="steps">{steps[steps.length - 1]}</p>
+          )}
+          {streamReply && (
+            <div className="message assistant">
+              <strong>assistant:</strong> {streamReply}
+            </div>
+          )}
           {busy && <p className="typing">typing…</p>}
         </div>
         {error && <p className="error">{error}</p>}

@@ -87,3 +87,10 @@ def test_frontend_vite_proxies_api() -> None:
     for path in ("'/chat'", "'/approve'", "'/tickets'", "'/refunds'", "'/logs'"):
         assert path in config
     assert "127.0.0.1:8000" in config
+
+
+def test_frontend_stream_tokens() -> None:
+    """The customer view reads SSE steps and progressive reply chunks."""
+    customer = _read(SRC / "CustomerChat.jsx")
+    for token in ("/api/chat/stream", "ReadableStream", "event: step", "chunk", "done"):
+        assert token in customer

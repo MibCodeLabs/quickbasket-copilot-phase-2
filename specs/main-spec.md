@@ -52,8 +52,8 @@ Legend: ☐ Not started · ◐ In progress · ✅ Done (PR merged) · ⛔ Blocke
 | 16 | Phase 2 README and results | repo root `README.md`, `evals/results_phase2.md` | `docs/readme-phase-2` | Assignment Part 7, E1–E3 | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started |
 | 17 | Final checks and submission | repo root | user-owned | Assignment Part 7 final check, answer sheet | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ⛔ User-owned — no AI on the answer sheet |
 | 18 | Reply-time targets (bonus 5) | `specs/phase2-bonus-01-reply-time-targets/` | `bonus/phase2-01-reply-time-targets` | Assignment Part 6 bonus | Done | ✓ | ✓ | ✓ | ✓ | [PR #8](https://github.com/MibCodeLabs/quickbasket-copilot-phase-2/pull/8) | ✅ Done (PR #8 merged) |
-| 19 | Hybrid search (bonus 4) | `specs/phase2-bonus-02-hybrid-search/` | `bonus/phase2-02-hybrid-search` | Assignment Part 6 bonus | Done | ✓ | ✓ | ✓ | ✓ | not open | ☐ Not started |
-| 20 | Streaming web replies (bonus 1) | `specs/phase2-bonus-03-streaming/` | `bonus/phase2-03-streaming` | Assignment Part 6 bonus | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started |
+| 19 | Hybrid search (bonus 4) | `specs/phase2-bonus-02-hybrid-search/` | `bonus/phase2-02-hybrid-search` | Assignment Part 6 bonus | Done | ✓ | ✓ | ✓ | ✓ | [PR #9](https://github.com/MibCodeLabs/quickbasket-copilot-phase-2/pull/9) | ✅ Done (PR #9 merged) |
+| 20 | Streaming web replies (bonus 1) | `specs/phase2-bonus-03-streaming/` | `bonus/phase2-03-streaming` | Assignment Part 6 bonus | Done | ✓ | ✓ | ✓ | ✓ | not open | ☐ Not started |
 | 21 | Staff web page (bonus 2) | `specs/phase2-bonus-04-staff-web-page/` | `bonus/phase2-04-staff-web-page` | Assignment Part 6 bonus | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started |
 | 22 | LangSmith tracing evidence (bonus 6) | final docs PR | `docs/readme-phase-2` | Assignment Part 6 bonus | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started — two user-owned screenshots |
 | 23 | Deployment online (bonus 3) | final docs PR (steps only) | user-owned | Assignment Part 6 bonus | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ⛔ User-owned — external accounts and keys |
@@ -64,7 +64,7 @@ Notes on the table:
 - **Approval gates:** ask before installing any package (row 0 uv setup; row 9 `langchain-qdrant` and `langchain-text-splitters`). The user owns `.env` and all keys (Gemini, Qdrant, LangSmith) and fills every no-AI answer-sheet section; never ask them to paste a key into chat. The user also owns push, PRs and merges; the AI commits locally only.
 - The assignment numbers bonuses 1–6 in a different order (triage, change card, backend, frontend, tracing, GitHub check). The `#` column here is the **build order we agreed**, while the folder numbers follow it, so nothing is ambiguous.
 - `A1` means the AGENTS.md checklist from Part 5.1 of the assignment.
-- Phase 1 rows 0–8 and 10 are ✅; Phase 1 row 9 was repurposed as the Phase 2 change request and is now ✅; Phase 2 rows 11–15 and bonus row 18 are ✅, while rows 16, 17 and 19–23 remain ☐ until their PRs merge. Progress is updated truthfully as each PR merges.
+- Phase 1 rows 0–8 and 10 are ✅; Phase 1 row 9 was repurposed as the Phase 2 change request and is now ✅; Phase 2 rows 11–15 and bonus rows 18–19 are ✅, while rows 16, 17 and 20–23 remain ☐ until their PRs merge. Progress is updated truthfully as each PR merges.
 
 ## 3. Shared quality rules (every feature must follow)
 
@@ -193,3 +193,4 @@ Phase 1 tool inputs are fixed: `get_order(order_id)`, `find_products(query)`, `c
 - 2026-12-22 (row 14): customer web chat merged via [PR #6](https://github.com/MibCodeLabs/quickbasket-copilot-phase-2/pull/6); progress carried into `feature/phase2-08-guardrails-evals` per AGENTS.md §10 after that branch's spec, plan and tasks commits.
 - 2026-12-22 (row 15): guardrails and evals merged via [PR #7](https://github.com/MibCodeLabs/quickbasket-copilot-phase-2/pull/7); progress carried into `bonus/phase2-01-reply-time-targets` per AGENTS.md §10 after that branch's spec, plan and tasks commits.
 - 2026-12-22 (row 18): reply-time targets merged via [PR #8](https://github.com/MibCodeLabs/quickbasket-copilot-phase-2/pull/8); progress carried into `bonus/phase2-02-hybrid-search` per AGENTS.md §10 after that branch's spec, plan and tasks commits.
+- 2026-12-22 (row 19): hybrid search merged via [PR #9](https://github.com/MibCodeLabs/quickbasket-copilot-phase-2/pull/9); progress carried into `bonus/phase2-03-streaming` per AGENTS.md §10 after that branch's spec, plan and tasks commits.
