@@ -25,7 +25,7 @@ Keep `HelpSearch.search` as the single public entry point with its existing shap
 keyword_weight = float(HYBRID_KEYWORD_WEIGHT or "0.25"), clamped to [0.0, 1.0]
 tokenize(text) -> set[str]   # lowercase alphanumeric/Unicode words, stopwords removed
 _keyword_score(query, text)  # |query tokens ∩ text tokens| / max(1, |query tokens|)
-combined = (1 - weight) * vector_score + weight * keyword_score
+combined = vector_score + weight * keyword_score * (1 - vector_score)
 ```
 
 Candidate pool: `_CANDIDATES = 10` Qdrant results, reranked to the top `_TOP_K = 3`. Each returned dict still has `text`, `source`, `file` and `score` (the combined score). Ties keep Qdrant's original order.

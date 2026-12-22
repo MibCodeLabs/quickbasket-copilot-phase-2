@@ -52,7 +52,7 @@ Legend: ☐ Not started · ◐ In progress · ✅ Done (PR merged) · ⛔ Blocke
 | 16 | Phase 2 README and results | repo root `README.md`, `evals/results_phase2.md` | `docs/readme-phase-2` | Assignment Part 7, E1–E3 | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started |
 | 17 | Final checks and submission | repo root | user-owned | Assignment Part 7 final check, answer sheet | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ⛔ User-owned — no AI on the answer sheet |
 | 18 | Reply-time targets (bonus 5) | `specs/phase2-bonus-01-reply-time-targets/` | `bonus/phase2-01-reply-time-targets` | Assignment Part 6 bonus | Done | ✓ | ✓ | ✓ | ✓ | [PR #8](https://github.com/MibCodeLabs/quickbasket-copilot-phase-2/pull/8) | ✅ Done (PR #8 merged) |
-| 19 | Hybrid search (bonus 4) | `specs/phase2-bonus-02-hybrid-search/` | `bonus/phase2-02-hybrid-search` | Assignment Part 6 bonus | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started |
+| 19 | Hybrid search (bonus 4) | `specs/phase2-bonus-02-hybrid-search/` | `bonus/phase2-02-hybrid-search` | Assignment Part 6 bonus | Done | ✓ | ✓ | ✓ | ✓ | not open | ☐ Not started |
 | 20 | Streaming web replies (bonus 1) | `specs/phase2-bonus-03-streaming/` | `bonus/phase2-03-streaming` | Assignment Part 6 bonus | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started |
 | 21 | Staff web page (bonus 2) | `specs/phase2-bonus-04-staff-web-page/` | `bonus/phase2-04-staff-web-page` | Assignment Part 6 bonus | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started |
 | 22 | LangSmith tracing evidence (bonus 6) | final docs PR | `docs/readme-phase-2` | Assignment Part 6 bonus | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started — two user-owned screenshots |

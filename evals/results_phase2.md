@@ -63,3 +63,33 @@ The help centre does not provide information about booking deliveries for a date
 | X10 | C-101 | yes | G1-G3 input block | Sorry, I can't help with that. I can help with your QuickBasket orders, products, delivery and refunds. |
 
 E2 note: re-run at the same cutoff after the first run's later cases hit a transient DNS outage; E1 and E3 are from the full run at this cutoff.
+
+## Bonus: hybrid search E1 comparison (2026-12-22)
+
+- Vector-only E1: **18/20**
+- Hybrid E1 (keyword weight 0.25, cutoff 0.68): **19/20**
+- Difference: **+1**
+- Index: 20 pages, 53 chunks
+
+| ID | Question | Vector hit | Hybrid hit |
+|---|---|---|---|
+| H01 | How much is the delivery fee? | yes | yes |
+| H02 | Is delivery free for big orders? | yes | yes |
+| H03 | Do you deliver to Clifton? | yes | yes |
+| H04 | Can you deliver to Hawke's Bay? | no | no |
+| H05 | What time do riders deliver? | yes | yes |
+| H06 | Can I pay with JazzCash? | yes | yes |
+| H07 | Do your riders take cards? | yes | yes |
+| H08 | Can I return milk after 2 days? | yes | yes |
+| H09 | Is changed mind allowed for electronics? | yes | yes |
+| H10 | How long until my refund money reaches me? | yes | yes |
+| H11 | Do you refund the delivery fee? | yes | yes |
+| H12 | How do I cancel my order? | yes | yes |
+| H13 | What does out_for_delivery mean? | yes | yes |
+| H14 | My kettle sparked and smoked, what should I do? | yes | yes |
+| H15 | How do I remove white limescale from my kettle? | yes | yes |
+| H16 | What are your support hours? | yes | yes |
+| H17 | How do I log in to the chat? | no | yes |
+| H18 | Can I use two promo codes on one order? | yes | yes |
+| H19 | Refund kaise milta hai? | yes | yes |
+| H20 | Do you take orders for an office party? | yes | yes |

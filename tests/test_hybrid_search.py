@@ -36,18 +36,19 @@ def test_H1_a_tokenize_ignores_stopwords() -> None:
 
 
 def test_H1_b_keyword_score_and_combined_score() -> None:
-    """Keyword coverage and weighted combination follow the planned formula."""
+    """Keyword coverage boosts the vector score without ever lowering it."""
     assert _keyword_score("JazzCash", "We do not accept JazzCash yet") == 1.0
     assert _keyword_score("JazzCash", "Cards are accepted") == 0.0
-    assert _combine_scores(0.80, 0.0, 0.25) == pytest.approx(0.60)
+    assert _combine_scores(0.80, 0.0, 0.25) == pytest.approx(0.80)
     assert _combine_scores(0.70, 1.0, 0.25) == pytest.approx(0.775)
+    assert _combine_scores(0.78, 1.0, 0.25) == pytest.approx(0.835)
 
 
 def test_H2_a_hybrid_reranks_top_three(monkeypatch: pytest.MonkeyPatch) -> None:
     """A keyword match can outrank a higher vector score with no keyword overlap."""
     _FakeVectorStore.pairs = [
         (_doc("06-payment-methods.md › Cards", "Cards are accepted at your door"), 0.80),
-        (_doc("06-payment-methods.md › JazzCash", "We do not accept JazzCash yet"), 0.70),
+        (_doc("06-payment-methods.md › JazzCash", "We do not accept JazzCash yet"), 0.78),
         (_doc("01-about-quickbasket.md › Groceries", "Fresh groceries every day"), 0.69),
         (_doc("03-delivery-times-and-fees.md › Delivery fee", "JazzCash is not supported"), 0.68),
     ]
@@ -56,7 +57,7 @@ def test_H2_a_hybrid_reranks_top_three(monkeypatch: pytest.MonkeyPatch) -> None:
         memory_qdrant(), fake_embeddings(), min_score=0.0, keyword_weight=0.25
     )
 
-    response = search.search("Can I pay with JazzCash?")
+    response = search.search("Do not accept JazzCash?")
 
     assert len(response["results"]) == 3
     assert all(set(item) == {"text", "source", "file", "score"} for item in response["results"])

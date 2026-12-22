@@ -1,7 +1,7 @@
 # Spec: Hybrid search (keyword + vector)
 
 - Feature: Phase 2 bonus 4 (row 19)
-- Status: Checked
+- Status: Done
 - Spec folder: `specs/phase2-bonus-02-hybrid-search/`
 
 > A spec says WHAT and WHY. No new library is added; never use `langchain-community`.
@@ -26,7 +26,7 @@ Vector search finds similar meanings but can miss questions containing an exact 
 ## 4. Acceptance criteria
 
 - H1-a: Given a question with a distinctive keyword such as "JazzCash", when keyword scoring runs, then stopwords are ignored and the token `jazzcash` is matched case-insensitively against chunk text.
-- H1-b: Given vector score 0.80 with no keyword overlap and vector score 0.70 with full keyword overlap, when combined with keyword weight 0.25, then the scores are 0.60 and 0.775 and the keyword-matching chunk ranks first.
+- H1-b: Given vector score 0.80 with no keyword overlap and vector score 0.70 with full keyword overlap, when boosted with keyword weight 0.25, then the scores are 0.80 and 0.775; with a keyword-matching chunk at vector 0.78, its boosted 0.835 ranks first. A keyword miss never lowers a vector score.
 - H2-a: Given ten Qdrant candidates, when search finishes, then at most three results are returned, ordered by final score descending, each with `text`, `source`, `file` and `score`.
 - H3-a: Given a final best score below `MIN_SCORE`, when search runs, then `found` is false and `results` is empty; at or above the cutoff, `found` is true.
 - H4-a: Given Qdrant raises a connection error, when search runs, then `found` is false, `results` is empty and `error` clearly says the help centre could not be reached.
