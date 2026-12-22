@@ -7,10 +7,12 @@ instruction to the agent (G13).
 
 from __future__ import annotations
 
+import os
 import re
 from pathlib import Path
 from typing import Any
 
+from dotenv import load_dotenv
 from langchain_core.documents import Document
 from langchain_core.embeddings import Embeddings
 from langchain_qdrant import QdrantVectorStore
@@ -24,6 +26,48 @@ _OVERLAP_CHARS = 100
 _TITLE_RE = re.compile(r"^#\s+(.+?)\s*$", re.MULTILINE)
 _HEADING_RE = re.compile(r"^##\s+(.+?)\s*$", re.MULTILINE)
 _TOP_K = 3
+_CANDIDATES = 10
+_DEFAULT_KEYWORD_WEIGHT = 0.25
+_TOKEN_RE = re.compile(r"[a-z0-9\u0600-\u06ff]+")
+_STOPWORDS = {
+    "a", "an", "the", "is", "are", "was", "were", "be", "to", "of", "for", "in",
+    "on", "at", "and", "or", "do", "does", "did", "you", "your", "we", "our",
+    "i", "my", "me", "can", "could", "how", "what", "when", "where", "which",
+    "who", "with", "it", "this", "that", "there", "from", "by", "about",
+    "kaise", "hai", "kya", "aur", "mein", "aap", "hamare",
+}
+
+
+def _default_keyword_weight() -> float:
+    """Read the hybrid keyword weight from settings, bounded to 0..1."""
+    load_dotenv()
+    try:
+        raw = float(os.getenv("HYBRID_KEYWORD_WEIGHT", str(_DEFAULT_KEYWORD_WEIGHT)).strip())
+    except ValueError:
+        return _DEFAULT_KEYWORD_WEIGHT
+    return min(1.0, max(0.0, raw))
+
+
+def _tokenize(text: str) -> set[str]:
+    """Return lowercase content words, ignoring common stopwords."""
+    return {
+        token
+        for token in _TOKEN_RE.findall(text.lower())
+        if token not in _STOPWORDS
+    }
+
+
+def _keyword_score(query: str, text: str) -> float:
+    """Return the share of query content words found in the chunk text."""
+    tokens = _tokenize(query)
+    if not tokens:
+        return 0.0
+    return len(tokens & _tokenize(text)) / len(tokens)
+
+
+def _combine_scores(vector_score: float, keyword_score: float, weight: float) -> float:
+    """Boost the vector score with keyword overlap; never lower a good match."""
+    return vector_score + weight * keyword_score * (1.0 - vector_score)
 
 
 def load_help_pages(folder: str = DEFAULT_FOLDER) -> list[Document]:
@@ -125,29 +169,41 @@ class HelpSearch:
         embeddings: Embeddings,
         collection: str = DEFAULT_COLLECTION,
         min_score: float = DEFAULT_MIN_SCORE,
+        keyword_weight: float | None = None,
     ) -> None:
         self._client = client
         self._embeddings = embeddings
         self._collection = collection
         self._min_score = min_score
+        weight = _default_keyword_weight() if keyword_weight is None else keyword_weight
+        self._keyword_weight = min(1.0, max(0.0, float(weight)))
 
     def _search_chunks(self, query: str) -> list[dict[str, Any]]:
-        """Return the best chunks from Qdrant, best first, at most three."""
+        """Return the top three hybrid-scored chunks, best first."""
         store = QdrantVectorStore(
             client=self._client,
             collection_name=self._collection,
             embedding=self._embeddings,
         )
-        pairs = store.similarity_search_with_score(query, k=_TOP_K)
-        return [
-            {
-                "text": document.page_content,
-                "source": str(document.metadata.get("source", "")),
-                "file": str(document.metadata.get("file", "")),
-                "score": float(score),
-            }
-            for document, score in pairs
-        ]
+        pairs = store.similarity_search_with_score(query, k=_CANDIDATES)
+        ranked: list[tuple[float, int, dict[str, Any]]] = []
+        for position, (document, vector_score) in enumerate(pairs):
+            keywords = _keyword_score(query, document.page_content)
+            combined = _combine_scores(float(vector_score), keywords, self._keyword_weight)
+            ranked.append(
+                (
+                    combined,
+                    position,
+                    {
+                        "text": document.page_content,
+                        "source": str(document.metadata.get("source", "")),
+                        "file": str(document.metadata.get("file", "")),
+                        "score": combined,
+                    },
+                )
+            )
+        ranked.sort(key=lambda item: (-item[0], item[1]))
+        return [item[2] for item in ranked[:_TOP_K]]
 
     def search(self, query: str) -> dict[str, Any]:
         """Return found, up to three results with source and score, or a clear error."""
