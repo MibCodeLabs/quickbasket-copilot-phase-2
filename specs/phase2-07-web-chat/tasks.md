@@ -33,4 +33,4 @@ Run against the built `web/dist` served by FastAPI with a scripted fake model an
 
 - Network requests were only `/`, two local assets, `/api/login`, `/api/chat`, `/api/tickets` and `/api/logout`, all on `localhost:8000`. The served JS bundle contained no `AIza`, key name, `import.meta.env` or model-provider host; the CSS contained the 600 px and 800 px responsive rules and no horizontal overflow was observed.
 - The browser check found that `chat_once` collected sources from earlier turns; fixed to collect only this turn's tool results, with regression test `test_A9_sources_come_from_this_message_only`.
-- Screenshot with a source and a ticket: `/home/first/.cache/opencode/browser-exports/9e3a819a4e3d2c77c31c588f8f3ecd9bd62460a2c8d9772b53bcb72656b333b1/4ac87850-a492-439d-b71c-e9c4665328b2/0/screenshot.jpeg`.
+- No repository screenshot artifact; any answer-sheet evidence is supplied by the user outside GitHub.

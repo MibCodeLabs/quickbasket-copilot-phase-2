@@ -55,7 +55,7 @@ Legend: ☐ Not started · ◐ In progress · ✅ Done (PR merged) · ⛔ Blocke
 | 19 | Hybrid search (bonus 4) | `specs/phase2-bonus-02-hybrid-search/` | `bonus/phase2-02-hybrid-search` | Assignment Part 6 bonus | Done | ✓ | ✓ | ✓ | ✓ | [PR #9](https://github.com/MibCodeLabs/quickbasket-copilot-phase-2/pull/9) | ✅ Done (PR #9 merged) |
 | 20 | Streaming web replies (bonus 1) | `specs/phase2-bonus-03-streaming/` | `bonus/phase2-03-streaming` | Assignment Part 6 bonus | Done | ✓ | ✓ | ✓ | ✓ | [PR #10](https://github.com/MibCodeLabs/quickbasket-copilot-phase-2/pull/10) | ✅ Done (PR #10 merged) |
 | 21 | Staff web page (bonus 2) | `specs/phase2-bonus-04-staff-web-page/` | `bonus/phase2-04-staff-web-page` | Assignment Part 6 bonus | Done | ✓ | ✓ | ✓ | ✓ | [PR #11](https://github.com/MibCodeLabs/quickbasket-copilot-phase-2/pull/11) | ✅ Done (PR #11 merged) |
-| 22 | LangSmith tracing evidence (bonus 6) | final docs PR | `docs/readme-phase-2` | Assignment Part 6 bonus | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started — two user-owned screenshots |
+| 22 | LangSmith tracing metadata (bonus 6) | final docs PR | `docs/readme-phase-2` | Assignment Part 6 bonus | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started — metadata test in final docs PR; no screenshot requirement |
 | 23 | Deployment online (bonus 3) | final docs PR (steps only) | user-owned | Assignment Part 6 bonus | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ⛔ User-owned — external accounts and keys |
 
 Notes on the table:
@@ -161,12 +161,12 @@ Phase 1 tool inputs are fixed: `get_order(order_id)`, `find_products(query)`, `c
 | Phase 1 B Understanding check (no AI) | You, alone | 20-minute closed-book exercise |
 | Phase 1 C Reading the requirements | You, in your own words | 5 money/trust rules, 3 attacks, QB-1018/1021 notes |
 | Phase 1 D Setup and Features 1–3 | You, with evidence I produce | PR links, test counts, 6 calls, 5-message chat, log summary + 5 lines, eval scores |
-| Phase 1 E Bonus | You, only for bonuses actually tried | triage PR/results/score, backend memory & key safety, tracing screenshots, GitHub check PR |
+| Phase 1 E Bonus | You, only for bonuses actually tried | triage PR/results/score, backend memory & key safety, tracing settings, GitHub check PR |
 | Phase 1 F Daily status | You, at the end of each day | what finished, what's next, where stuck |
 | Phase 2 A Details | You | repo link, model/embedding names, uv, Qdrant cloud/local, web chat type, bonus |
 | Phase 2 B Understanding check (no AI) | You, alone | 20-minute closed-book exercise |
 | Phase 2 C Reading the change request | You, in your own words | X1–X5, 5 money/trust rules, 3 new attacks, hidden review instruction |
-| Phase 2 D Features 4–8 | You, with evidence I produce | PR links, test counts, 4 searches, 5 replies + 401, refund small/big/approval, screenshot |
+| Phase 2 D Features 4–8 | You, with evidence I produce | PR links, test counts, 4 searches, 5 replies + 401, refund small/big/approval |
 | Phase 2 E Cutoff and evals | You, with my scores | `MIN_SCORE`, E1/E2/E3 scores and failures |
 | Phase 2 F Bonus | You | only for bonuses actually built |
 
@@ -196,3 +196,4 @@ Phase 1 tool inputs are fixed: `get_order(order_id)`, `find_products(query)`, `c
 - 2026-12-22 (row 19): hybrid search merged via [PR #9](https://github.com/MibCodeLabs/quickbasket-copilot-phase-2/pull/9); progress carried into `bonus/phase2-03-streaming` per AGENTS.md §10 after that branch's spec, plan and tasks commits.
 - 2026-12-22 (row 20): streaming web replies merged via [PR #10](https://github.com/MibCodeLabs/quickbasket-copilot-phase-2/pull/10); progress carried into `bonus/phase2-04-staff-web-page` per AGENTS.md §10 after that branch's spec, plan and tasks commits.
 - 2026-12-22 (row 21): staff web page merged via [PR #11](https://github.com/MibCodeLabs/quickbasket-copilot-phase-2/pull/11); progress carried into `docs/readme-phase-2` per AGENTS.md §10.
+- 2026-12-22 (screenshot cleanup): removed the repository's screenshot deliverable (option B) — `README.md`, `tests/test_tracing.py`, `specs/08-tracing/`, row 22 and answer-sheet map. Screenshots are answer-sheet evidence only and are not required by GitHub or CI; deliberate deviation from the Phase 1 assignment's Part 8 screenshot clause.

@@ -14,7 +14,7 @@ Use LangChain's built-in tracing: once the user's local settings enable it, agen
 | `copilot/cli.py` | Changed | Put `thread_id` in run metadata and flush traces when chat ends. |
 | `copilot/api.py` | Changed | Put `thread_id` in run metadata and flush traces on shutdown. |
 | `tests/test_tracing.py` | New | Offline tests for settings, metadata, flush and no secret. |
-| `README.md` | Changed | How tracing is enabled and where the user's screenshots belong. |
+| `README.md` | Changed | How tracing is enabled. |
 | `specs/08-tracing/{spec,plan,tasks}.md` | New | This bonus's WHAT, HOW and steps. |
 | `specs/main-spec.md`, `specs/main-tasks.md` | Changed | Row 8 docs and carry-over ticks. |
 
@@ -40,7 +40,7 @@ Use LangChain's built-in tracing: once the user's local settings enable it, agen
 LangChain/LangGraph handles the actual run creation; no wrapper, `traceable` decorator or OpenTelemetry exporter is added on top of it.
 
 ## 5. Screens
-Tracing is invisible in the UI. The user captures two LangSmith trace screenshots (blocked attack, refund chat) for answer-sheet Part E. The README explains the settings and the screenshot step.
+Tracing is invisible in the UI. The README explains the settings.
 
 ## 6. Test plan
 | Test name | Checks criterion | Test file |
@@ -50,9 +50,7 @@ Tracing is invisible in the UI. The user captures two LangSmith trace screenshot
 | `test_trace_config_has_thread_metadata` | TR-c | `tests/test_tracing.py` |
 | `test_cli_and_api_flush_traces` | TR-e | `tests/test_tracing.py` |
 | `test_source_has_no_key_or_endpoint_secret` | TR-f | `tests/test_tracing.py` |
-| `test_readme_documents_tracing_and_screenshots` | TR-g | `tests/test_tracing.py` |
-
-The two screenshots (TR-h) are reviewed by the user; tests cannot create them.
+| `test_readme_documents_tracing_settings` | TR-g | `tests/test_tracing.py` |
 
 ## 7. Risks
 - Wrong region or stale legacy variables cause 403 or misrouted traces: document the exact endpoint and tell the user to remove old `LANGCHAIN_*`/project variables locally.

@@ -93,7 +93,7 @@ LANGSMITH_AGENT_ID=quickbasket
 LANGSMITH_AGENT_ENVIRONMENT=local
 ```
 
-Customer runs attach `thread_id` and `customer_id` metadata (never a session token). Capture two screenshots for answer-sheet Part E: one blocked attack and one refund chat, with made-up data only and no key visible. Set `LANGSMITH_TRACING=false` for long eval runs if your tracing endpoint is slow or unreachable.
+Customer runs attach `thread_id` and `customer_id` metadata (never a session token). Set `LANGSMITH_TRACING=false` for long eval runs if your tracing endpoint is slow or unreachable.
 
 ## Guardrails
 
