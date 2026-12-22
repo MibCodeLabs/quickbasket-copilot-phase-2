@@ -1,7 +1,7 @@
 # Spec: Customer web chat
 
 - Feature: Phase 2 Feature 7 (W1 to W8)
-- Status: Checked
+- Status: Done
 - Spec folder: `specs/phase2-07-web-chat/`
 
 > A spec says WHAT and WHY. Customer IDs and page names below are given made-up data used as examples in the acceptance criteria.
