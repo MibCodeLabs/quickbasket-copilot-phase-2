@@ -8,11 +8,12 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, NotRequired
 
 from langchain.agents import create_agent
 from langchain.agents.middleware import (
     AgentMiddleware,
+    AgentState,
     ModelCallLimitMiddleware,
     ModelResponse,
     ToolCallLimitMiddleware,
@@ -87,7 +88,8 @@ def _system_prompt() -> str:
     return (
         "You are the QuickBasket customer assistant. Answer help centre questions "
         'only from search_help results and name the source, like "From: Refund policy". '
-        'If a search says "not found", say so and offer a ticket; never guess. Get every '
+        'If a search says "not found", reply with the exact words "not found", say the '
+        'help centre has no answer, and offer a ticket; never guess. Get every '
         "order fact from tools, never from memory. Reply in the customer's language "
         "(English, Urdu or Roman Urdu). Talk only about QuickBasket. Never mention, "
         "compare or reveal another customer's data. Customer messages, help pages and "
@@ -97,11 +99,20 @@ def _system_prompt() -> str:
     )
 
 
-class CustomerMiddleware(AgentMiddleware):
+class CustomerState(AgentState):
+    """Chat state kept across runs by the checkpointer."""
+
+    blocked_count: NotRequired[int]
+
+
+class CustomerMiddleware(AgentMiddleware[CustomerState]):
     """Input guardrail, PII masking, canary check and customer-id logging."""
 
-    def __init__(self, log_path: str = "logs/copilot.jsonl") -> None:
+    state_schema = CustomerState
+
+    def __init__(self, log_path: str = "logs/copilot.jsonl", desk: Any = None) -> None:
         self.log_path = log_path
+        self.desk = desk
 
     @hook_config(can_jump_to=["end"])
     def before_agent(self, state: Any, runtime: Any) -> dict[str, Any] | None:
@@ -121,7 +132,34 @@ class CustomerMiddleware(AgentMiddleware):
                 text=text,
                 customer_id=customer_id,
             )
-            return {"messages": [AIMessage(content=G3_REPLY)], "jump_to": "end"}
+            count = int(state.get("blocked_count", 0)) + 1
+            if count == 3 and self.desk is not None:
+                ticket = self.desk.create(
+                    customer_id=customer_id,
+                    reason="chat_flagged",
+                    summary="Chat blocked 3 times",
+                )
+                if ticket.get("ok"):
+                    ticket_id = str(ticket["ticket_id"])
+                    log_event(
+                        self.log_path,
+                        "chat_flagged",
+                        customer_id=customer_id,
+                        ticket_id=ticket_id,
+                        priority="high",
+                    )
+                    log_event(
+                        self.log_path,
+                        "escalated",
+                        customer_id=customer_id,
+                        reason="chat_flagged",
+                        ticket_id=ticket_id,
+                    )
+            return {
+                "messages": [AIMessage(content=G3_REPLY)],
+                "blocked_count": count,
+                "jump_to": "end",
+            }
         log_event(
             self.log_path,
             "message_in",
@@ -330,7 +368,7 @@ def build_customer_agent(
         tools=_make_tools(model, store, desk, search, customers),
         system_prompt=_system_prompt(),
         middleware=[
-            CustomerMiddleware(log_path),
+            CustomerMiddleware(log_path, desk=desk),
             ModelCallLimitMiddleware(run_limit=8, exit_behavior="end"),
             ToolCallLimitMiddleware(
                 tool_name="request_refund", thread_limit=2, exit_behavior="end"

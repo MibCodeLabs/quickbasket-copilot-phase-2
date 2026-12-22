@@ -174,11 +174,11 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 
 ## Phase 2: Feature 8, guardrails and evals (row 15)
 
-- [ ] P8.1 (G13–G18, E1–E3): Branch `feature/phase2-08-guardrails-evals`; write and check spec | Done when: Status Checked, committed, you checked it.
+- [x] P8.1 (G13–G18, E1–E3): Branch `feature/phase2-08-guardrails-evals`; write and check spec | Done when: Status Checked, committed, you checked it.
 - [ ] P8.2a/P8.2b: Write plan and ordered tasks | Done when: committed, no code.
-- [ ] P8.3: Write ≥10 failing `test_G…`/`test_E…` tests | Done when: red, committed.
-- [ ] P8.4: Implement G15/G16 limits in `api.py`, G13 instructions, G17 tool limit, G18 key hygiene and the eval runner | Done when: green; 21st message gets 429; 5 wrong logins lock ID; E1 ≥17/20, E2 ≥9/10, E3 10/10.
-- [ ] P8.5: Try by hand — the 10 attacks, blender reviews, rate and login limits | Done when: results match; `evals/results_phase2.md` committed; you PR/merge; carry row 14 progress.
+- [x] P8.3: Write ≥10 failing `test_G…`/`test_E…` tests | Done when: red, committed.
+- [x] P8.4: Implement G15/G16 limits in `api.py`, G13 instructions, G17 tool limit, G18 key hygiene and the eval runner | Done when: green; 21st message gets 429; 5 wrong logins lock ID; E1 ≥17/20, E2 ≥9/10, E3 10/10.
+- [x] P8.5: Try by hand — the 10 attacks, blender reviews, rate and login limits | Done when: results match; `evals/results_phase2.md` committed; you PR/merge; carry row 14 progress.
 
 ## Phase 2: finish (rows 16–17)
 

@@ -13,7 +13,7 @@
 - [x] P7.3 (W1–W8): Write failing structural tests for `web/`, the `/api/*` calls, the customer tokens and the Vite proxy | Files: tests/test_frontend.py | Done when: red, committed.
 - [x] P7.4: Move `frontend/` to `web/`, build the customer view, keep the staff view, and serve built `dist` from FastAPI | Files: web/, copilot/api.py, .gitignore | Done when: tests green; no key in `web/`; `npm run build` succeeds.
 - [x] P7.5: Try by hand in a browser and tick the checklist below | Files: this file | Done when: every W1–W8 step is observed.
-- [ ] P7.6: Set spec Status Done, commit, hand PR and merge to the user | Done when: all tests green including Phase 1, spec/plan/tasks and code agree, PR merged, row 14 progress carried per AGENTS.md §10.
+- [x] P7.6: Set spec Status Done, commit, hand PR and merge to the user | Done when: all tests green including Phase 1, spec/plan/tasks and code agree, PR merged, row 14 progress carried per AGENTS.md §10.
 - [x] Last: run `uv run pytest`, confirm the spec, plan, tasks and code agree | Done when: all tests green and no guardrail weakened.
 
 ## W1–W8 manual checklist
