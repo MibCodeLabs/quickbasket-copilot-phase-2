@@ -187,6 +187,32 @@ ul {
   color: #2c6cb0;
 }
 
+.notice {
+  color: #1a5d3a;
+  font-weight: 600;
+}
+
+.ticketlist {
+  list-style: none;
+  padding: 0;
+}
+
+.ticketlist li {
+  margin: 0.4rem 0;
+}
+
+.ticketlist button {
+  width: 100%;
+  text-align: left;
+}
+
+select {
+  flex: 1;
+  padding: 0.5rem;
+  border: 1px solid #c9d2dd;
+  border-radius: 5px;
+}
+
 @media (max-width: 600px) {
   .layout {
     padding: 0.5rem;

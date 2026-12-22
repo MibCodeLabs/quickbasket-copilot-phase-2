@@ -12,7 +12,7 @@
 - [x] B3.3 (ST1–ST6): Write ≥7 failing `test_ST…` tests and update frontend structural checks | Files: tests/test_streaming.py, tests/test_frontend.py | Done when: `uv run pytest` shows the new tests red, committed.
 - [x] B3.4 (ST1–ST5): Implement `chat_steps` and `POST /api/chat/stream` with SSE events | Files: copilot/customer_agent.py, copilot/api.py | Done when: all tests green; `/api/chat` unchanged; no raw text streamed.
 - [x] B3.5 (ST6): Read SSE in `web/src/CustomerChat.jsx`, show steps and progressive reply, style the step line | Files: web/src/CustomerChat.jsx, web/src/styles.css | Done when: `npm run build` succeeds; browser check shows steps, progressive reply, sources and ticket.
-- [ ] B3.6: Set spec Status Done, commit, hand PR and merge to the user | Done when: all tests green, PR merged, row 20 progress carried per AGENTS.md §10.
+- [x] B3.6: Set spec Status Done, commit, hand PR and merge to the user | Done when: all tests green, PR merged, row 20 progress carried per AGENTS.md §10.
 - [x] Last: run `uv run pytest`, confirm the spec, plan, tasks and code agree | Done when: all tests green and no guardrail weakened.
 
 ## Browser check record (2026-12-22)

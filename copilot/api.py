@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hmac
 import json
 import os
 import queue
@@ -34,6 +35,7 @@ from copilot.customer_agent import (
 )
 from copilot.logs import log_event, summarize_logs
 from copilot.store import Store
+from copilot.tickets import approve_refund_ticket, reject_refund_ticket
 
 try:
     from copilot.tickets import detect_handover, safe_triage
@@ -109,6 +111,39 @@ class CustomerChatRequest(BaseModel):
     message: str
 
 
+class StaffLoginRequest(BaseModel):
+    """Staff password login (bonus 2)."""
+
+    password: str
+
+
+class StaffReplyRequest(BaseModel):
+    """Staff reply to one ticket."""
+
+    ticket_id: str
+    text: str
+
+
+class StaffStatusRequest(BaseModel):
+    """Staff status change for one ticket."""
+
+    ticket_id: str
+    status: str
+
+
+class StaffTicketRequest(BaseModel):
+    """Staff approval or detail action on one ticket."""
+
+    ticket_id: str
+
+
+class StaffRejectRequest(BaseModel):
+    """Staff rejection with a reason."""
+
+    ticket_id: str
+    reason: str
+
+
 def _last_reply(value: dict[str, Any]) -> str:
     """Find the final non-empty assistant text in an agent result."""
     for message in reversed(value.get("messages", [])):
@@ -157,6 +192,7 @@ def create_app(
     log_path: str = "logs/copilot.jsonl",
     frontend_origin: str | None = None,
     max_messages: int | None = None,
+    staff_password: str | None = None,
 ) -> FastAPI:
     """Build an app around injected dependencies; defaults come from settings.
 
@@ -193,6 +229,10 @@ def create_app(
     customer_agents: dict[str, Any] = {}
     checkpointers: dict[str, InMemorySaver] = {}
     tokens: dict[str, str] = {}
+    staff_tokens: dict[str, float] = {}
+    active_staff_password = (
+        staff_password if staff_password is not None else _setting("STAFF_PASSWORD", "")
+    )
     failed_logins: dict[str, list[float]] = {}
     locked: dict[str, float] = {}
     message_times: dict[str, list[float]] = {}
@@ -267,6 +307,16 @@ def create_app(
         if not customer_id:
             raise HTTPException(status_code=401, detail="Not logged in")
         return customer_id
+
+    def _staff_from_header(authorization: str | None) -> str:
+        """Validate a staff session token, separate from customer tokens."""
+        if not authorization or not authorization.startswith("Bearer "):
+            raise HTTPException(status_code=401, detail="Staff login required")
+        token = authorization[7:].strip()
+        expiry = staff_tokens.get(token, 0.0)
+        if expiry <= time.monotonic():
+            raise HTTPException(status_code=401, detail="Staff login required")
+        return token
 
     @app.post("/chat")
     def chat(request: ChatRequest) -> dict[str, Any]:
@@ -540,6 +590,78 @@ def create_app(
         """List only the logged-in customer's tickets."""
         customer_id = _customer_from_header(authorization)
         return {"tickets": _get_desk().for_customer(customer_id)}
+
+    @app.post("/api/staff/login")
+    def staff_login(request: StaffLoginRequest) -> dict[str, str]:
+        """Issue an unguessable staff token from the configured password."""
+        if not active_staff_password:
+            raise HTTPException(status_code=503, detail="Staff password is not configured.")
+        if not hmac.compare_digest(request.password, active_staff_password):
+            raise HTTPException(status_code=401, detail="Wrong staff password.")
+        token = secrets.token_urlsafe(32)
+        staff_tokens[token] = time.monotonic() + 8 * 3600
+        return {"token": token}
+
+    @app.post("/api/staff/logout")
+    def staff_logout(authorization: str | None = Header(default=None)) -> dict[str, bool]:
+        """End one staff session."""
+        token = _staff_from_header(authorization)
+        staff_tokens.pop(token, None)
+        return {"ok": True}
+
+    @app.get("/api/staff/tickets")
+    def staff_tickets(
+        overdue: int = 0,
+        authorization: str | None = Header(default=None),
+    ) -> dict[str, Any]:
+        """Return open tickets in T11 order, or overdue-first when requested."""
+        _staff_from_header(authorization)
+        desk = _get_desk()
+        tickets = desk.overdue_tickets() if overdue else desk.open_tickets()
+        return {"tickets": tickets}
+
+    @app.get("/api/staff/ticket/{ticket_id}")
+    def staff_ticket(
+        ticket_id: str, authorization: str | None = Header(default=None)
+    ) -> dict[str, Any]:
+        """Return every T2 field for one ticket."""
+        _staff_from_header(authorization)
+        ticket = _get_desk().get(ticket_id)
+        if ticket is None:
+            raise HTTPException(status_code=404, detail="Ticket not found")
+        return ticket
+
+    @app.post("/api/staff/reply")
+    def staff_reply(
+        request: StaffReplyRequest, authorization: str | None = Header(default=None)
+    ) -> dict[str, Any]:
+        """Save a staff reply and set status to waiting_on_customer."""
+        _staff_from_header(authorization)
+        return _get_desk().reply(request.ticket_id, request.text)
+
+    @app.post("/api/staff/status")
+    def staff_status(
+        request: StaffStatusRequest, authorization: str | None = Header(default=None)
+    ) -> dict[str, Any]:
+        """Change status only when T3 allows it."""
+        _staff_from_header(authorization)
+        return _get_desk().set_status(request.ticket_id, request.status)
+
+    @app.post("/api/staff/approve")
+    def staff_approve(
+        request: StaffTicketRequest, authorization: str | None = Header(default=None)
+    ) -> dict[str, Any]:
+        """Approve a refund ticket after rechecking every refund rule."""
+        _staff_from_header(authorization)
+        return approve_refund_ticket(_get_desk(), active_store, request.ticket_id)
+
+    @app.post("/api/staff/reject")
+    def staff_reject(
+        request: StaffRejectRequest, authorization: str | None = Header(default=None)
+    ) -> dict[str, Any]:
+        """Reject a refund ticket with a reason."""
+        _staff_from_header(authorization)
+        return reject_refund_ticket(_get_desk(), request.ticket_id, request.reason)
 
     dist = Path(__file__).resolve().parents[1] / "web" / "dist"
     if dist.is_dir():
