@@ -190,7 +190,7 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 
 Each code bonus uses branch → spec → plan → tasks → tests (red) → code (green) → PR → merge, one branch and PR per bonus.
 
-- [ ] B1 (row 18): Reply-time targets — urgent 1 h, high 4 h, normal 24 h, low 48 h; overdue first; keep T11 `open_tickets()` unchanged | Files: `specs/phase2-bonus-01-reply-time-targets/`, `copilot/tickets.py`, `tests/test_reply_time_targets.py` | Done when: due-time and overdue-ordering tests pass offline; PR merged.
+- [x] B1 (row 18): Reply-time targets — urgent 1 h, high 4 h, normal 24 h, low 48 h; overdue first; keep T11 `open_tickets()` unchanged | Files: `specs/phase2-bonus-01-reply-time-targets/`, `copilot/tickets.py`, `tests/test_reply_time_targets.py` | Done when: due-time and overdue-ordering tests pass offline; PR merged.
 - [ ] B2 (row 19): Hybrid search — keyword plus vector top 3, E1 comparison vs vector-only | Files: `specs/phase2-bonus-02-hybrid-search/`, `copilot/knowledge.py`, `tests/` | Done when: contract unchanged, offline tests pass, E1 comparison recorded; PR merged.
 - [ ] B3 (row 20): Streaming web replies — tool steps and buffered checked text | Files: `specs/phase2-bonus-03-streaming/`, `copilot/api.py`, `web/`, `tests/` | Done when: G6/G7/G3 checks run before display; offline and browser checks pass; PR merged.
 - [ ] B4 (row 21): Staff web page — password in `.env`, staff token, `/api/staff/*`, ticket actions | Files: `specs/phase2-bonus-04-staff-web-page/`, `copilot/api.py`, `web/`, `tests/` | Done when: customers cannot reach staff actions; terminal `staff` commands still pass; PR merged.

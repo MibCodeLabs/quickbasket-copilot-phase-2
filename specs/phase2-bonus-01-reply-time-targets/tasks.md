@@ -13,7 +13,7 @@
 - [x] B1.3 (S1–S4): Write ≥8 failing `test_S…` tests with fixed timestamps | Files: tests/test_reply_time_targets.py | Done when: `uv run pytest` shows the new tests red, committed.
 - [x] B1.4 (S1–S4): Implement `TARGET_HOURS`, `due_at`, `is_overdue`, `TicketDesk.overdue_tickets` and `staff overdue` | Files: copilot/tickets.py, copilot/cli.py | Done when: all tests green; `open_tickets()` unchanged; Phase 1 and Phase 2 suites still pass.
 - [x] B1.5: Try by hand — create tickets of each priority, run `staff overdue` and `staff tickets` | Done when: overdue appears first in `staff overdue` while `staff tickets` keeps T11 order.
-- [ ] B1.6: Set spec Status Done, commit, hand PR and merge to the user | Done when: all tests green, PR merged, row 18 progress carried per AGENTS.md §10.
+- [x] B1.6: Set spec Status Done, commit, hand PR and merge to the user | Done when: all tests green, PR merged, row 18 progress carried per AGENTS.md §10.
 - [x] Last: run `uv run pytest`, confirm the spec, plan, tasks and code agree | Done when: all tests green and no guardrail weakened.
 
 ## Hand-check record (2026-12-22)
