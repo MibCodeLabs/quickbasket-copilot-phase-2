@@ -10,7 +10,7 @@
 - [x] P7.2a: Write the plan with files, endpoints, browser state and per-check test plan | Files: specs/phase2-07-web-chat/plan.md | Done when: committed, no UI code.
 - [x] P7.2b: Write this ordered task list and the W1–W8 checklist below | Files: specs/phase2-07-web-chat/tasks.md | Done when: committed, no UI code.
 - [ ] Carry-over (AGENTS.md §10 exception): commit row 13 ✅, dated changelog with the merged PR #5 link, P6.6 tick and row 13 PR cell | Files: specs/main-spec.md, specs/main-tasks.md, specs/phase2-06-tickets/tasks.md | Done when: PR #5 confirmed merged; change is its own commit after spec/plan/tasks and before tests/code.
-- [ ] P7.3 (W1–W8): Write failing structural tests for `web/`, the `/api/*` calls, the customer tokens and the Vite proxy | Files: tests/test_frontend.py | Done when: red, committed.
+- [x] P7.3 (W1–W8): Write failing structural tests for `web/`, the `/api/*` calls, the customer tokens and the Vite proxy | Files: tests/test_frontend.py | Done when: red, committed.
 - [ ] P7.4: Move `frontend/` to `web/`, build the customer view, keep the staff view, and serve built `dist` from FastAPI | Files: web/, copilot/api.py, .gitignore | Done when: tests green; no key in `web/`; `npm run build` succeeds.
 - [ ] P7.5: Try by hand in a browser and tick the checklist below | Files: this file | Done when: every W1–W8 step is observed.
 - [ ] P7.6: Set spec Status Done, commit, hand PR and merge to the user | Done when: all tests green including Phase 1, spec/plan/tasks and code agree, PR merged, row 14 progress carried per AGENTS.md §10.

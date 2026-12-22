@@ -1,74 +1,89 @@
-"""Offline structural tests for the React frontend (no Node needed)."""
+"""Offline structural tests for the React web chat under web/ (no Node needed)."""
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FRONTEND = ROOT / "frontend"
-SRC = FRONTEND / "src"
+WEB = ROOT / "web"
+SRC = WEB / "src"
 
 
 def _read(path: Path) -> str:
-    """Read a frontend source file as text."""
+    """Read a web source file as text."""
     return path.read_text(encoding="utf-8")
 
 
-def test_frontend_files_exist() -> None:
-    """The app shell and React source files exist."""
-    for path in (
-        FRONTEND / "index.html",
-        FRONTEND / "vite.config.js",
+def _source_files() -> list[Path]:
+    """Return the web files that ship to or build for the browser."""
+    return [
+        WEB / "index.html",
+        WEB / "vite.config.js",
+        WEB / "package.json",
         SRC / "main.jsx",
         SRC / "App.jsx",
+        SRC / "CustomerChat.jsx",
+        SRC / "StaffDesk.jsx",
         SRC / "styles.css",
-    ):
+    ]
+
+
+def test_frontend_files_exist() -> None:
+    """The moved app shell and both React views exist under web/."""
+    for path in _source_files():
         assert path.exists(), f"missing {path}"
 
 
 def test_frontend_uses_only_backend_endpoints() -> None:
-    """Every data request goes to the five backend endpoints."""
-    app = _read(SRC / "App.jsx")
+    """Every request goes to the local backend, never to data or a provider."""
+    customer = _read(SRC / "CustomerChat.jsx")
+    staff = _read(SRC / "StaffDesk.jsx")
+    for endpoint in ("/api/login", "/api/chat", "/api/tickets", "/api/logout"):
+        assert endpoint in customer
     for endpoint in ("/chat", "/approve", "/tickets", "/refunds", "/logs/summary"):
-        assert endpoint in app
-    assert "fetch(" in app
-    assert "data/" not in app
-    assert "generativelanguage" not in app
+        assert endpoint in staff
+    for text in (customer, staff):
+        assert "fetch(" in text
+        assert "data/" not in text
+        assert "generativelanguage" not in text
 
 
-def test_frontend_shows_pending_refund_fields() -> None:
-    """A pending refund shows its details and both decisions."""
-    app = _read(SRC / "App.jsx")
+def test_frontend_customer_view_tokens() -> None:
+    """The customer view has login, typing, sources, ticket and all three buttons."""
+    customer = _read(SRC / "CustomerChat.jsx")
+    for token in (
+        "typing",
+        "sources",
+        "ticket",
+        "My tickets",
+        "Talk to a person",
+        "New chat",
+        "Log out",
+        "Authorization",
+    ):
+        assert token in customer
+
+
+def test_frontend_staff_panel_kept() -> None:
+    """The staff desk still shows pending refunds and both decisions."""
+    staff = _read(SRC / "StaffDesk.jsx")
     for token in ("pending", "order_id", "sku", "reason", "amount", "Approve", "Reject"):
-        assert token in app
+        assert token in staff
 
 
 def test_frontend_has_no_secret_or_provider_call() -> None:
-    """No key, env secret or model-provider call is present in the browser code."""
-    for path in (
-        FRONTEND / "index.html",
-        FRONTEND / "vite.config.js",
-        SRC / "main.jsx",
-        SRC / "App.jsx",
-        SRC / "styles.css",
-    ):
+    """No key, env secret or model-provider call reaches the browser."""
+    for path in _source_files():
         text = _read(path)
         for token in ("GOOGLE_API_KEY", "AIza", "import.meta.env", "genai", ".env"):
             assert token not in text, f"{token} found in {path}"
 
 
-def test_frontend_has_new_chat_control() -> None:
-    """A new-chat control resets the thread ID."""
-    app = _read(SRC / "App.jsx")
-    assert "New chat" in app
-    assert "thread_id" in app
+def test_frontend_vite_proxies_api() -> None:
+    """Vite forwards /api and the staff paths to the local backend."""
+    config = _read(WEB / "vite.config.js")
 
-
-def test_frontend_package_scripts() -> None:
-    """The approved toolchain and scripts are declared."""
-    package = json.loads(_read(FRONTEND / "package.json"))
-    assert {"dev", "build", "preview"} <= set(package["scripts"])
-    assert "react" in package["dependencies"]
-    assert "react-dom" in package["dependencies"]
-    assert "vite" in package["devDependencies"]
+    assert "'/api'" in config
+    for path in ("'/chat'", "'/approve'", "'/tickets'", "'/refunds'", "'/logs'"):
+        assert path in config
+    assert "127.0.0.1:8000" in config
