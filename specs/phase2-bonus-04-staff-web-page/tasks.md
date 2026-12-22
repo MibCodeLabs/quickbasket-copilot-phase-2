@@ -12,7 +12,7 @@
 - [x] B4.3 (SW1–SW6): Write ≥8 failing `test_SW…` tests and frontend structural checks | Files: tests/test_staff_web.py, tests/test_frontend.py | Done when: `uv run pytest` shows the new tests red, committed.
 - [x] B4.4 (SW1–SW5): Implement staff token auth and `/api/staff/*` endpoints | Files: copilot/api.py, .env.example | Done when: all tests green; customer tokens rejected; approvals recheck every rule.
 - [x] B4.5 (SW3–SW6): Build `StaffWeb.jsx`, add the view toggle and styles | Files: web/src/StaffWeb.jsx, web/src/App.jsx, web/src/styles.css | Done when: `npm run build` succeeds; browser check shows login, list, detail, reply, status and approve/reject; no key in `web/`.
-- [ ] B4.6: Set spec Status Done, commit, hand PR and merge to the user | Done when: all tests green, PR merged, row 21 progress carried per AGENTS.md §10.
+- [x] B4.6: Set spec Status Done, commit, hand PR and merge to the user | Done when: all tests green, PR merged, row 21 progress carried per AGENTS.md §10.
 - [x] Last: run `uv run pytest`, confirm the spec, plan, tasks and code agree | Done when: all tests green and no guardrail weakened.
 
 ## Browser check record (2026-12-22)

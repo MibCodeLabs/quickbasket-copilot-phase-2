@@ -121,14 +121,14 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
   - Carry-over note (AGENTS.md §10 exception): row 7's progress update is its own commit on this branch, after M8.1c and before M8.1d.
 - [x] M8.1d: Write failing tracing tests | Files: tests/test_tracing.py | Done when: red, committed.
 - [x] M8.1e: Add tracing settings, thread metadata and flush | Done when: tests green, no key in source, one trace per chat with thread ID.
-- [x] M8.1f: User supplies the two LangSmith screenshots | Done when: screenshots pasted for answer-sheet Part E.
+- [x] M8.1f (superseded): Screenshot deliverable removed from the repository; any evidence belongs to the answer sheet, not GitHub or CI.
 - [x] M8.1g: PR, merge, update row 8 | Done when: PR #11 merged, progress carried per AGENTS.md §10.
 
 ## Finish (row 10)
 
 - [x] M10.1: Branch `docs/readme`, fill README with features, commands, guardrail layers and eval scores | Files: README.md | Done when: PR #12 merged.
 - [x] M10.2: Final checks: all PRs merged, a fresh clone installs and tests pass, all feature specs Status Done, no `.env`/keys/logs/`AIza` tracked | Done when: every box ticked; verified 2026-12-19 on a fresh clone.
-- [x] M10.3: README fix: restore the screenshot sentence removed by `0f53543` | Files: README.md | Done when: `docs/fix-readme` merged via PR #1 and 101 offline tests pass.
+- [x] M10.3: README fix (superseded): `docs/fix-readme` merged via PR #1 to restore Phase 1 CI; the screenshot sentence was later removed entirely with option B (see `docs/readme-phase-2`).
 
 ## Phase 2: change request (row 9)
 
@@ -193,6 +193,6 @@ Each code bonus uses branch → spec → plan → tasks → tests (red) → code
 - [x] B1 (row 18): Reply-time targets — urgent 1 h, high 4 h, normal 24 h, low 48 h; overdue first; keep T11 `open_tickets()` unchanged | Files: `specs/phase2-bonus-01-reply-time-targets/`, `copilot/tickets.py`, `tests/test_reply_time_targets.py` | Done when: due-time and overdue-ordering tests pass offline; PR merged.
 - [x] B2 (row 19): Hybrid search — keyword plus vector top 3, E1 comparison vs vector-only | Files: `specs/phase2-bonus-02-hybrid-search/`, `copilot/knowledge.py`, `tests/` | Done when: contract unchanged, offline tests pass, E1 comparison recorded; PR merged.
 - [x] B3 (row 20): Streaming web replies — tool steps and buffered checked text | Files: `specs/phase2-bonus-03-streaming/`, `copilot/api.py`, `web/`, `tests/` | Done when: G6/G7/G3 checks run before display; offline and browser checks pass; PR merged.
-- [ ] B4 (row 21): Staff web page — password in `.env`, staff token, `/api/staff/*`, ticket actions | Files: `specs/phase2-bonus-04-staff-web-page/`, `copilot/api.py`, `web/`, `tests/` | Done when: customers cannot reach staff actions; terminal `staff` commands still pass; PR merged.
-- [ ] B5 (row 22): LangSmith tracing evidence — customer run metadata and two screenshots | Files: final docs PR, user screenshots | Done when: no token in traces; screenshots supplied for answer-sheet Parts E/F.
+- [x] B4 (row 21): Staff web page — password in `.env`, staff token, `/api/staff/*`, ticket actions | Files: `specs/phase2-bonus-04-staff-web-page/`, `copilot/api.py`, `web/`, `tests/` | Done when: customers cannot reach staff actions; terminal `staff` commands still pass; PR merged.
+- [ ] B5 (row 22): LangSmith tracing — customer run metadata includes `customer_id` without tokens | Files: `copilot/customer_agent.py`, `tests/test_tracing_phase2.py`, final docs PR | Done when: metadata test passes offline; no screenshot requirement in the repository.
 - [ ] B6 (row 23): Deployment online — user-owned steps in final README | Files: final README | Done when: host secrets, cloud Qdrant, persistent DB and exact `FRONTEND_ORIGIN` documented; user executes.

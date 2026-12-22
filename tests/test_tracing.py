@@ -69,9 +69,8 @@ def test_source_has_no_key_or_endpoint_secret() -> None:
         assert "GOOGLE_API_KEY=" not in text
 
 
-def test_readme_documents_tracing_and_screenshots() -> None:
-    """The README explains settings and where the screenshots belong."""
+def test_readme_documents_tracing_settings() -> None:
+    """The README explains the LangSmith settings."""
     text = _read("README.md")
     assert "LangSmith" in text
     assert "LANGSMITH_AGENT_ID" in text
-    assert "screenshot" in text.lower()

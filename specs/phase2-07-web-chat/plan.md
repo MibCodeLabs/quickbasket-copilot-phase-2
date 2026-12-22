@@ -60,7 +60,7 @@ One page with two views: customer chat (default) and staff desk. The customer vi
 | `test_frontend_vite_proxies_api` | Vite config proxies `/api` to the backend | `tests/test_frontend.py` |
 | W1–W8 manual checklist | login, typing, sources, ticket, tickets, buttons, keys, phone layout | `specs/phase2-07-web-chat/tasks.md` |
 
-Tests are structural and run offline without Node. Real browser proof is the manual checklist and a screenshot for answer-sheet Part D.
+Tests are structural and run offline without Node. Real browser proof is the manual checklist; any answer-sheet evidence is supplied by the user outside GitHub.
 
 ## 7. Risks
 

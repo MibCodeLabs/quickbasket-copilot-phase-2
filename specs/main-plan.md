@@ -26,7 +26,7 @@ Every row uses the same loop: branch → spec → check spec → plan → tasks 
 - Phase 1 row 9 was blocked on the lead's changed-rules card; the Phase 2 brief is that card. Row 9 now covers the change request (X1–X5, P1–P7) and merges before any Phase 2 feature.
 - Row 11 (F4 knowledge base) → row 12 (F5 customer agent/backend) → row 13 (F6 tickets) → row 14 (F7 web chat) → row 15 (F8 guardrails/evals) → row 16 (README/results) → row 17 (final checks, user-owned).
 - Phase 2 bonuses only after rows 11–15 merge. Row 14 (web chat) depends on row 12 (backend) and row 13 (tickets).
-- Row 8 (tracing) merged after the user supplied the LangSmith key and screenshots. The only remaining gates are package approval and the user-owned `.env`; do not improvise around them.
+- Row 8 (tracing) merged after the user supplied the LangSmith key. The only remaining gates are package approval and the user-owned `.env`; do not improvise around them.
 - Row 10 (README) was last for Phase 1; row 16 is the Phase 2 README/results PR and row 17 is the user-owned final check.
 
 Use uv (`pyproject.toml` + `uv.lock`) and LangChain 1.x (`create_agent` + middleware). Tests use `tests/fakes.py`, fake embeddings, in-memory Qdrant and FastAPI's `TestClient`; they never call the real model or need `.env`. Only the model check and evals use keys. The exact names in TECH-REQUIREMENTS §4–6 and TECH-REQUIREMENTS-PHASE-2 §4 are the contract for every row and are never renamed.
@@ -200,7 +200,7 @@ Only after rows 11–15 merge. Each code bonus gets its own branch, spec/plan/ta
 | 19 | Hybrid search | Add a Python keyword scorer alongside Qdrant vectors in `copilot/knowledge.py`, merge into the top 3 keeping `HelpSearch.search` shape; compare E1 with the vector-only baseline. No `langchain-community`. | Ranking and score meaning; real E1 quota |
 | 20 | Streaming web replies | Add a streaming endpoint beside `/api/chat` plus `web/src/CustomerChat.jsx` updates; buffer and apply G6/G7/G3 checks before showing text, and show tool steps while working. | Streamed text leaking PII or canary |
 | 21 | Staff web page | Staff password from `.env`, staff token, `/api/staff/*` endpoints backed by `TicketDesk`, `approve_refund_ticket` and `reject_refund_ticket`; a React staff view under `web/`. Terminal `staff` commands keep working. | Customer access to staff actions; key exposure |
-| 22 | LangSmith tracing evidence | Verify customer runs carry `customer_id` without tokens; capture two screenshots (blocked attack, refund chat). Folded into the final docs PR; screenshots are user-owned. | DNS retries to the tracing endpoint |
+| 22 | LangSmith tracing metadata | Verify customer runs carry `customer_id` without tokens (`tests/test_tracing_phase2.py`). Folded into the final docs PR; no screenshot requirement in the repository. | DNS retries to the tracing endpoint |
 | 23 | Deployment online | Documented in the final README; user-owned accounts, host secrets, Qdrant Cloud, persistent SQLite volume and exact `FRONTEND_ORIGIN`. | Ephemeral DB / local Qdrant path on a host |
 
 Test plan: at least one offline test per bonus criterion using fakes; no bonus test calls Gemini or Qdrant Cloud. Exact function names and test tables belong in each bonus's own `plan.md`.

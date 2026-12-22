@@ -398,7 +398,7 @@ def chat_steps(
         {"messages": [HumanMessage(message)]},
         config={
             "configurable": {"thread_id": thread_id},
-            "metadata": {"thread_id": thread_id},
+            "metadata": {"thread_id": thread_id, "customer_id": customer_id},
         },
         context=CustomerContext(customer_id=customer_id),
         version="v2",
