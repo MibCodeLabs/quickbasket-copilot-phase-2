@@ -122,6 +122,23 @@ def test_A6_same_chat_id_is_isolated_per_customer() -> None:
     assert "QB-1001" not in str(second_model.calls[-1])
 
 
+def test_A9_sources_come_from_this_message_only() -> None:
+    """A later answer does not repeat sources from an earlier message."""
+    model = FakeChatModel(
+        script=[
+            {"tool": "search_help", "args": {"query": "refund"}},
+            "First answer.",
+            "Second answer.",
+        ]
+    )
+    agent = _agent(model)
+    first = chat_once(agent, "C-101", "chat-1", "How do refunds work?")
+    second = chat_once(agent, "C-101", "chat-1", "Thanks")
+
+    assert first["sources"] == ["Refund policy › How refunds are paid"]
+    assert second["sources"] == []
+
+
 def test_A7_other_customers_order_looks_unknown() -> None:
     """C-108's order gives the same not-found text as an unknown order."""
     model = FakeChatModel(

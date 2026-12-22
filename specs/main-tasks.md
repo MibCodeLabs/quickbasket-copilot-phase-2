@@ -166,11 +166,11 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 
 ## Phase 2: Feature 7, web chat (row 14)
 
-- [ ] P7.1 (W1–W8): Branch `feature/phase2-07-web-chat`; write and check spec | Done when: Status Checked, committed, you checked it.
+- [x] P7.1 (W1–W8): Branch `feature/phase2-07-web-chat`; write and check spec | Done when: Status Checked, committed, you checked it.
 - [ ] P7.2a/P7.2b: Write plan and tasks; move the React/Vite app from `frontend/` to `web/` | Done when: committed, no UI code change yet.
-- [ ] P7.3: Write the W1–W8 checklist in `specs/phase2-07-web-chat/tasks.md` | Done when: every step has a Done when.
-- [ ] P7.4: Build the customer chat (login, typing, sources, ticket, My tickets, Talk to a person, New chat, Log out) | Done when: checklist ticked in browser; no key in any web file; phone-sized layout.
-- [ ] P7.5: Try by hand — login as C-101, source shown, ticket shown, staff reply in My tickets, F12 Sources search | Done when: results match; commit; you PR/merge; carry row 13 progress.
+- [x] P7.3: Write failing structural tests for `web/` and the W1–W8 checklist | Done when: tests red and checklist has a Done when for every step.
+- [x] P7.4: Build the customer chat (login, typing, sources, ticket, My tickets, Talk to a person, New chat, Log out) | Done when: checklist ticked in browser; no key in any web file; phone-sized layout.
+- [x] P7.5: Try by hand — login as C-101, source shown, ticket shown, staff reply in My tickets, F12 Sources search | Done when: results match; commit; you PR/merge; carry row 13 progress.
 
 ## Phase 2: Feature 8, guardrails and evals (row 15)
 

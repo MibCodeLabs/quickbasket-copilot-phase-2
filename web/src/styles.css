@@ -119,3 +119,90 @@ ul {
     grid-template-columns: 1fr;
   }
 }
+
+.viewbar {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.login {
+  max-width: 360px;
+  margin: 2rem auto;
+  background: #fff;
+  border: 1px solid #d7dde5;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.login form {
+  flex-direction: column;
+}
+
+.login label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.message.assistant {
+  background: #eef8ef;
+}
+
+.sources {
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: #3d566e;
+}
+
+.sources p,
+.ticket {
+  margin: 0.2rem 0;
+}
+
+.ticket {
+  margin-top: 0.4rem;
+  font-weight: 600;
+  color: #1a5d3a;
+}
+
+.typing {
+  font-size: 0.85rem;
+  color: #5d6d7e;
+}
+
+@media (max-width: 600px) {
+  .layout {
+    padding: 0.5rem;
+    gap: 0.5rem;
+  }
+
+  .chat,
+  .panel,
+  .login {
+    padding: 0.75rem;
+  }
+
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .actions button,
+  .viewbar button {
+    flex: 1 1 auto;
+  }
+
+  form {
+    flex-wrap: wrap;
+  }
+}

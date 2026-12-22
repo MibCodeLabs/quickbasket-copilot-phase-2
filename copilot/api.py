@@ -7,6 +7,7 @@ import re
 import secrets
 import time
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Any
 
 from dotenv import load_dotenv
@@ -429,6 +430,12 @@ def create_app(
         """List only the logged-in customer's tickets."""
         customer_id = _customer_from_header(authorization)
         return {"tickets": _get_desk().for_customer(customer_id)}
+
+    dist = Path(__file__).resolve().parents[1] / "web" / "dist"
+    if dist.is_dir():
+        from fastapi.staticfiles import StaticFiles
+
+        app.mount("/", StaticFiles(directory=str(dist), html=True), name="web")
 
     return app
 

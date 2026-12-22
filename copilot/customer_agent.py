@@ -363,9 +363,14 @@ def chat_once(
             reply = item.text
             break
 
+    last_human = max(
+        (index for index, item in enumerate(messages) if isinstance(item, HumanMessage)),
+        default=-1,
+    )
+    turn_messages = messages[last_human + 1 :]
     sources: list[str] = []
     ticket: dict[str, str] | None = None
-    for item in messages:
+    for item in turn_messages:
         if not isinstance(item, ToolMessage) or not item.content:
             continue
         try:
