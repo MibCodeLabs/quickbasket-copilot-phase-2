@@ -1,7 +1,7 @@
 # Spec: Staff web page
 
 - Feature: Phase 2 bonus 2 (row 21)
-- Status: Checked
+- Status: Done
 - Spec folder: `specs/phase2-bonus-04-staff-web-page/`
 
 > A spec says WHAT and WHY. The password lives only in the backend's `.env`; no secret is placed in `web/`. Terminal `staff` commands keep working.

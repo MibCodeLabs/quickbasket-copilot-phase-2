@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import CustomerChat from './CustomerChat.jsx'
 import StaffDesk from './StaffDesk.jsx'
+import StaffWeb from './StaffWeb.jsx'
 
 export default function App() {
   const [view, setView] = useState('customer')
@@ -14,8 +15,17 @@ export default function App() {
         <button type="button" onClick={() => setView('staff')}>
           Staff desk
         </button>
+        <button type="button" onClick={() => setView('staffweb')}>
+          Staff web
+        </button>
       </nav>
-      {view === 'customer' ? <CustomerChat /> : <StaffDesk />}
+      {view === 'customer' ? (
+        <CustomerChat />
+      ) : view === 'staff' ? (
+        <StaffDesk />
+      ) : (
+        <StaffWeb />
+      )}
     </>
   )
 }
