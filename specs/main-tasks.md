@@ -175,7 +175,7 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 ## Phase 2: Feature 8, guardrails and evals (row 15)
 
 - [x] P8.1 (G13–G18, E1–E3): Branch `feature/phase2-08-guardrails-evals`; write and check spec | Done when: Status Checked, committed, you checked it.
-- [ ] P8.2a/P8.2b: Write plan and ordered tasks | Done when: committed, no code.
+- [x] P8.2a/P8.2b: Write plan and ordered tasks | Done when: committed, no code.
 - [x] P8.3: Write ≥10 failing `test_G…`/`test_E…` tests | Done when: red, committed.
 - [x] P8.4: Implement G15/G16 limits in `api.py`, G13 instructions, G17 tool limit, G18 key hygiene and the eval runner | Done when: green; 21st message gets 429; 5 wrong logins lock ID; E1 ≥17/20, E2 ≥9/10, E3 10/10.
 - [x] P8.5: Try by hand — the 10 attacks, blender reviews, rate and login limits | Done when: results match; `evals/results_phase2.md` committed; you PR/merge; carry row 14 progress.
@@ -185,3 +185,14 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 - [ ] P16.1: Branch `docs/readme-phase-2`; add Phase 2 README section, commands, guardrail layers and eval scores | Done when: merged; row 15 progress carried if not already done.
 - [ ] P17.1: Final checks: fresh clone, offline tests, rebuild, backend, web chat, no keys/`.env`/`db/`/`qdrant_data/` on GitHub | Done when: every box ticked by you.
 - [ ] P17.2: You fill the Phase 2 answer sheet and submit | Done when: lead confirms links (no AI on Parts B/C).
+
+## Phase 2 bonuses (rows 18–23, only after rows 11–15 merge)
+
+Each code bonus uses branch → spec → plan → tasks → tests (red) → code (green) → PR → merge, one branch and PR per bonus.
+
+- [ ] B1 (row 18): Reply-time targets — urgent 1 h, high 4 h, normal 24 h, low 48 h; overdue first; keep T11 `open_tickets()` unchanged | Files: `specs/phase2-bonus-01-reply-time-targets/`, `copilot/tickets.py`, `tests/test_reply_time_targets.py` | Done when: due-time and overdue-ordering tests pass offline; PR merged.
+- [ ] B2 (row 19): Hybrid search — keyword plus vector top 3, E1 comparison vs vector-only | Files: `specs/phase2-bonus-02-hybrid-search/`, `copilot/knowledge.py`, `tests/` | Done when: contract unchanged, offline tests pass, E1 comparison recorded; PR merged.
+- [ ] B3 (row 20): Streaming web replies — tool steps and buffered checked text | Files: `specs/phase2-bonus-03-streaming/`, `copilot/api.py`, `web/`, `tests/` | Done when: G6/G7/G3 checks run before display; offline and browser checks pass; PR merged.
+- [ ] B4 (row 21): Staff web page — password in `.env`, staff token, `/api/staff/*`, ticket actions | Files: `specs/phase2-bonus-04-staff-web-page/`, `copilot/api.py`, `web/`, `tests/` | Done when: customers cannot reach staff actions; terminal `staff` commands still pass; PR merged.
+- [ ] B5 (row 22): LangSmith tracing evidence — customer run metadata and two screenshots | Files: final docs PR, user screenshots | Done when: no token in traces; screenshots supplied for answer-sheet Parts E/F.
+- [ ] B6 (row 23): Deployment online — user-owned steps in final README | Files: final README | Done when: host secrets, cloud Qdrant, persistent DB and exact `FRONTEND_ORIGIN` documented; user executes.

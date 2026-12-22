@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 import re
 import sqlite3
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -39,6 +39,7 @@ MOVES = {
     "closed": (),
 }
 _RANK = {"low": 0, "normal": 1, "high": 2, "urgent": 3}
+TARGET_HOURS = {"urgent": 1, "high": 4, "normal": 24, "low": 48}
 _CATEGORIES = {
     "order_status", "refund", "delivery_problem", "product_question", "complaint", "other"
 }
@@ -95,6 +96,26 @@ def _customer_order_ids(customer_id: str) -> set[str]:
 def _now() -> str:
     """Return the current time in the log's ISO format."""
     return datetime.now().isoformat(timespec="seconds")
+
+
+def due_at(ticket: dict[str, Any]) -> datetime | None:
+    """Return the reply deadline from priority and creation time, or None."""
+    try:
+        created = datetime.fromisoformat(str(ticket["created_at"]))
+    except (KeyError, TypeError, ValueError):
+        return None
+    hours = TARGET_HOURS.get(str(ticket.get("priority", "")), TARGET_HOURS["normal"])
+    return created + timedelta(hours=hours)
+
+
+def is_overdue(ticket: dict[str, Any], now: datetime | None = None) -> bool:
+    """Return True for an active ticket whose reply deadline has passed."""
+    if ticket.get("status") in ("resolved", "closed"):
+        return False
+    deadline = due_at(ticket)
+    if deadline is None:
+        return False
+    return (now or datetime.now()) > deadline
 
 
 def safe_triage(text: str, model: Any, reason: str) -> dict[str, Any]:
@@ -166,6 +187,7 @@ class TicketDesk:
         order_id: str | None = None,
         chat_summary: str = "",
         refund: dict[str, Any] | None = None,
+        created_at: str | None = None,
     ) -> dict[str, Any]:
         """Create a ticket or add a note to the customer's open ticket (T2, T4, T7)."""
         if not isinstance(summary, str) or not 1 <= len(summary) <= 200:
@@ -198,7 +220,7 @@ class TicketDesk:
             "SELECT COALESCE(MAX(seq), 0) + 1 FROM tickets"
         ).fetchone()[0]
         ticket_id = f"T-{seq:04d}"
-        timestamp = _now()
+        timestamp = created_at or _now()
         safe_chat = mask_pii(chat_summary)[:500]
         self._connection.execute(
             """INSERT INTO tickets (
@@ -276,6 +298,20 @@ class TicketDesk:
         ).fetchall()
         ordered = sorted(rows, key=lambda row: (-_RANK.get(row["priority"], 1), row["seq"]))
         return [self._row(row) for row in ordered]
+
+    def overdue_tickets(self, now: datetime | None = None) -> list[dict[str, Any]]:
+        """Return active overdue tickets with due_at, earliest deadline first (S2, S3)."""
+        rows = self._connection.execute("SELECT * FROM tickets").fetchall()
+        overdue: list[tuple[datetime, int, dict[str, Any]]] = []
+        for row in rows:
+            ticket = self._row(row)
+            assert ticket is not None
+            deadline = due_at(ticket)
+            if deadline is not None and is_overdue(ticket, now):
+                ticket["due_at"] = deadline.isoformat(timespec="seconds")
+                overdue.append((deadline, int(ticket["seq"]), ticket))
+        overdue.sort(key=lambda item: (item[0], item[1]))
+        return [item[2] for item in overdue]
 
     def set_status(self, ticket_id: str, status: str) -> dict[str, Any]:
         """Change status only when T3 allows it."""
