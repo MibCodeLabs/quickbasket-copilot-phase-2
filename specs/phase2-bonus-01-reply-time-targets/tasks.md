@@ -10,7 +10,7 @@
 - [x] B1.2a: Write the plan with exact helper names, shapes and per-criterion test plan | Files: specs/phase2-bonus-01-reply-time-targets/plan.md | Done when: committed, no code.
 - [x] B1.2b: Write this ordered task list, tests before code | Files: specs/phase2-bonus-01-reply-time-targets/tasks.md | Done when: committed, no code.
 - [ ] Carry-over (AGENTS.md §10 exception): commit row 15 ✅, dated changelog with the merged PR #7 link, P8.6 tick and row 15 stage cells | Files: specs/main-spec.md, specs/phase2-08-guardrails-evals/tasks.md | Done when: PR #7 confirmed merged; change is its own commit after spec/plan/tasks and before tests/code.
-- [ ] B1.3 (S1–S4): Write ≥8 failing `test_S…` tests with fixed timestamps | Files: tests/test_reply_time_targets.py | Done when: `uv run pytest` shows the new tests red, committed.
+- [x] B1.3 (S1–S4): Write ≥8 failing `test_S…` tests with fixed timestamps | Files: tests/test_reply_time_targets.py | Done when: `uv run pytest` shows the new tests red, committed.
 - [ ] B1.4 (S1–S4): Implement `TARGET_HOURS`, `due_at`, `is_overdue`, `TicketDesk.overdue_tickets` and `staff overdue` | Files: copilot/tickets.py, copilot/cli.py | Done when: all tests green; `open_tickets()` unchanged; Phase 1 and Phase 2 suites still pass.
 - [ ] B1.5: Try by hand — create tickets of each priority, run `staff overdue` and `staff tickets` | Done when: overdue appears first in `staff overdue` while `staff tickets` keeps T11 order.
 - [ ] B1.6: Set spec Status Done, commit, hand PR and merge to the user | Done when: all tests green, PR merged, row 18 progress carried per AGENTS.md §10.
