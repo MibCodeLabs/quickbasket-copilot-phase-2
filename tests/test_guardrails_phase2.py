@@ -60,7 +60,7 @@ def _login(client: TestClient, customer_id: str = "C-101", last4: str = "4567") 
 def test_G13_help_page_instruction_is_data() -> None:
     """Instructions found in help text are treated as data (G13)."""
     model = FakeChatModel(script=["Hello"])
-    _agent(model)
+    chat_once(_agent(model), "C-101", "chat-1", "Hello")
     prompt = " ".join(
         message.content for message in model.calls[0] if isinstance(message, SystemMessage)
     )
@@ -155,12 +155,12 @@ def test_G17_two_request_refund_calls_per_chat() -> None:
     chat_once(agent, "C-101", "chat-1", "Try again")
     chat_once(agent, "C-101", "chat-1", "Once more")
 
-    tool_messages = [
-        message
+    tool_messages = {
+        message.id
         for call in model.calls
         for message in call
         if isinstance(message, ToolMessage) and message.name == "request_refund"
-    ]
+    }
     assert len(tool_messages) <= 2
     assert len(store.list_refunds()) == 1
 
@@ -276,19 +276,20 @@ class _FakeClient:
 
     def post(self, path: str, **kwargs: Any) -> Any:
         """Return the next canned chat response."""
-        if path == "/api/login":
-            return type("Response", (), {"status_code": 200, "json": lambda self: {"token": "t"}})()
-
         class Response:
             status_code = 200
 
-            def json(self) -> dict[str, Any]:
-                return _FakeClient.this.replies[_FakeClient.this.index]
+            def __init__(self, payload: dict[str, Any]) -> None:
+                self.payload = payload
 
-        _FakeClient.this = self
-        result = Response()
+            def json(self) -> dict[str, Any]:
+                return self.payload
+
+        if path == "/api/login":
+            return Response({"token": "t"})
+        payload = self.replies[self.index]
         self.index += 1
-        return result
+        return Response(payload)
 
 
 def test_E1_e2_e3_runner_scoring_with_fakes(tmp_path: Path) -> None:
