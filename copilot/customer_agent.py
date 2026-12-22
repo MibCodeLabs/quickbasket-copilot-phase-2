@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
-from typing import Any, NotRequired
+from typing import Any, Callable, NotRequired
 
 from langchain.agents import create_agent
 from langchain.agents.middleware import (
@@ -110,9 +110,15 @@ class CustomerMiddleware(AgentMiddleware[CustomerState]):
 
     state_schema = CustomerState
 
-    def __init__(self, log_path: str = "logs/copilot.jsonl", desk: Any = None) -> None:
+    def __init__(
+        self,
+        log_path: str = "logs/copilot.jsonl",
+        desk: Any = None,
+        on_step: Callable[[str], None] | None = None,
+    ) -> None:
         self.log_path = log_path
         self.desk = desk
+        self.on_step = on_step
 
     @hook_config(can_jump_to=["end"])
     def before_agent(self, state: Any, runtime: Any) -> dict[str, Any] | None:
@@ -215,7 +221,10 @@ class CustomerMiddleware(AgentMiddleware[CustomerState]):
     def wrap_tool_call(self, request: Any, handler: Any) -> ToolMessage:
         """Log a tool call with the customer ID and apologise on error."""
         try:
-            return handler(request)
+            result = handler(request)
+            if self.on_step is not None:
+                self.on_step(str(request.tool_call.get("name", "")))
+            return result
         except Exception:
             return ToolMessage(
                 content="Sorry, that tool did not work. I can create a ticket for our staff.",
@@ -314,8 +323,8 @@ def _make_tools(
     def create_ticket(
         summary: str,
         reason: str,
-        order_id: str | None,
-        runtime: ToolRuntime[CustomerContext, Any],
+        order_id: str | None = None,
+        runtime: ToolRuntime[CustomerContext, Any] = None,  # type: ignore[assignment]
     ) -> str:
         """Hand a problem to the QuickBasket team."""
         customer_id = _customer_id(runtime)
@@ -361,6 +370,7 @@ def build_customer_agent(
     customers: dict[str, dict[str, Any]],
     checkpointer: Any | None = None,
     log_path: str = "logs/copilot.jsonl",
+    on_step: Callable[[str], None] | None = None,
 ) -> Any:
     """Build the customer agent with eight tools, instructions and middleware."""
     return create_agent(
@@ -368,7 +378,7 @@ def build_customer_agent(
         tools=_make_tools(model, store, desk, search, customers),
         system_prompt=_system_prompt(),
         middleware=[
-            CustomerMiddleware(log_path, desk=desk),
+            CustomerMiddleware(log_path, desk=desk, on_step=on_step),
             ModelCallLimitMiddleware(run_limit=8, exit_behavior="end"),
             ToolCallLimitMiddleware(
                 tool_name="request_refund", thread_limit=2, exit_behavior="end"
@@ -379,10 +389,10 @@ def build_customer_agent(
     )
 
 
-def chat_once(
+def chat_steps(
     agent: Any, customer_id: str, chat_id: str, message: str
 ) -> dict[str, Any]:
-    """Run one message in one customer's chat and collect sources and ticket."""
+    """Run one turn and return checked reply, sources, ticket and tool steps."""
     thread_id = f"{customer_id}:{chat_id}"
     result = agent.invoke(
         {"messages": [HumanMessage(message)]},
@@ -406,6 +416,11 @@ def chat_once(
         default=-1,
     )
     turn_messages = messages[last_human + 1 :]
+    steps: list[str] = [
+        str(item.name)
+        for item in turn_messages
+        if isinstance(item, ToolMessage) and item.name
+    ]
     sources: list[str] = []
     ticket: dict[str, str] | None = None
     for item in turn_messages:
@@ -425,4 +440,16 @@ def chat_once(
                 "ticket_id": str(payload["ticket_id"]),
                 "status": str(payload["status"]),
             }
-    return {"reply": reply, "sources": sources, "ticket": ticket}
+    return {"reply": reply, "sources": sources, "ticket": ticket, "steps": steps}
+
+
+def chat_once(
+    agent: Any, customer_id: str, chat_id: str, message: str
+) -> dict[str, Any]:
+    """Run one message and return the exact A9 contract without tool steps."""
+    result = chat_steps(agent, customer_id, chat_id, message)
+    return {
+        "reply": result["reply"],
+        "sources": result["sources"],
+        "ticket": result["ticket"],
+    }

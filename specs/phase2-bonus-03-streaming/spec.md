@@ -1,7 +1,7 @@
 # Spec: Streaming replies in the web chat
 
 - Feature: Phase 2 bonus 1 (row 20)
-- Status: Checked
+- Status: Done
 - Spec folder: `specs/phase2-bonus-03-streaming/`
 
 > A spec says WHAT and WHY. The existing `/api/chat` endpoint and its JSON contract stay unchanged; this bonus adds a streaming endpoint beside it.

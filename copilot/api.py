@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import json
 import os
+import queue
 import re
 import secrets
+import threading
 import time
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -13,6 +16,7 @@ from typing import Any
 from dotenv import load_dotenv
 from fastapi import FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse
 from langchain_core.messages import AIMessage, HumanMessage
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import Command
@@ -24,6 +28,7 @@ from copilot.config import get_embeddings, get_model, get_vector_client
 from copilot.customer_agent import (
     build_customer_agent,
     chat_once,
+    chat_steps,
     check_login,
     load_customers,
 )
@@ -186,6 +191,7 @@ def create_app(
     agents: dict[str, Any] = {}
     pending: dict[str, Any] = {}
     customer_agents: dict[str, Any] = {}
+    checkpointers: dict[str, InMemorySaver] = {}
     tokens: dict[str, str] = {}
     failed_logins: dict[str, list[float]] = {}
     locked: dict[str, float] = {}
@@ -225,8 +231,23 @@ def create_app(
             )
         return agents[thread_id]
 
-    def _customer_agent_for(customer_id: str, chat_id: str) -> Any:
+    def _customer_agent_for(
+        customer_id: str, chat_id: str, on_step: Any | None = None
+    ) -> Any:
         key = f"{customer_id}:{chat_id}"
+        if key not in checkpointers:
+            checkpointers[key] = InMemorySaver()
+        if on_step is not None:
+            return build_customer_agent(
+                _model(),
+                active_store,
+                _get_desk(),
+                _get_search(),
+                active_customers,
+                checkpointer=checkpointers[key],
+                log_path=log_path,
+                on_step=on_step,
+            )
         if key not in customer_agents:
             customer_agents[key] = build_customer_agent(
                 _model(),
@@ -234,7 +255,7 @@ def create_app(
                 _get_desk(),
                 _get_search(),
                 active_customers,
-                checkpointer=InMemorySaver(),
+                checkpointer=checkpointers[key],
                 log_path=log_path,
             )
         return customer_agents[key]
@@ -355,19 +376,20 @@ def create_app(
         log_event(log_path, "logout", customer_id=customer_id)
         return {"ok": True}
 
-    @app.post("/api/chat")
-    def api_chat(
-        request: CustomerChatRequest,
-        authorization: str | None = Header(default=None),
-    ) -> dict[str, Any]:
-        """Run one customer turn and return the reply, sources and ticket."""
+    def _prepare_turn(
+        request: CustomerChatRequest, authorization: str | None
+    ) -> tuple[str, dict[str, str] | None]:
+        """Validate the token, count G15 and create a handover ticket if needed."""
         customer_id = _customer_from_header(authorization)
         now = time.monotonic()
         limit = _max_messages(max_messages)
         times = [t for t in message_times.get(customer_id, []) if now - t < 600]
         if len(times) >= limit:
             log_event(log_path, "rate_limited", customer_id=customer_id, level="WARNING")
-            raise HTTPException(status_code=429, detail="Too many messages. Please wait a little and try again.")
+            raise HTTPException(
+                status_code=429,
+                detail="Too many messages. Please wait a little and try again.",
+            )
         times.append(now)
         message_times[customer_id] = times
 
@@ -395,6 +417,35 @@ def create_app(
                     reason=reason,
                     ticket_id=ticket["ticket_id"],
                 )
+        return customer_id, ticket
+
+    def _chunk_text(text: str, size: int = 60) -> list[str]:
+        """Split checked reply text into readable SSE chunks."""
+        if not text:
+            return [""]
+        parts: list[str] = []
+        start = 0
+        while start < len(text):
+            end = min(start + size, len(text))
+            if end < len(text):
+                space = text.rfind(" ", start, end)
+                if space > start:
+                    end = space + 1
+            parts.append(text[start:end])
+            start = end
+        return parts
+
+    def _sse(event: str, payload: dict[str, Any]) -> str:
+        """Format one server-sent event."""
+        return f"event: {event}\ndata: {json.dumps(payload, ensure_ascii=False)}\n\n"
+
+    @app.post("/api/chat")
+    def api_chat(
+        request: CustomerChatRequest,
+        authorization: str | None = Header(default=None),
+    ) -> dict[str, Any]:
+        """Run one customer turn and return the reply, sources and ticket."""
+        customer_id, ticket = _prepare_turn(request, authorization)
 
         try:
             outcome = chat_once(
@@ -424,6 +475,65 @@ def create_app(
             "sources": outcome["sources"],
             "ticket": ticket,
         }
+
+    @app.post("/api/chat/stream")
+    def api_chat_stream(
+        request: CustomerChatRequest,
+        authorization: str | None = Header(default=None),
+    ) -> StreamingResponse:
+        """Stream tool steps, then checked reply chunks, then the done event."""
+        customer_id, created_ticket = _prepare_turn(request, authorization)
+
+        def generate() -> Any:
+            events: queue.Queue[tuple[str, Any]] = queue.Queue()
+
+            def work() -> None:
+                try:
+                    agent = _customer_agent_for(
+                        customer_id,
+                        request.chat_id,
+                        on_step=lambda name: events.put(("step", {"tool": name})),
+                    )
+                    outcome = chat_steps(
+                        agent, customer_id, request.chat_id, request.message
+                    )
+                    events.put(("result", outcome))
+                except Exception as exc:
+                    log_event(log_path, "error", customer_id=customer_id, error=str(exc))
+                    events.put(("result", None))
+
+            worker = threading.Thread(target=work, daemon=True)
+            worker.start()
+            while True:
+                kind, payload = events.get()
+                if kind == "step":
+                    yield _sse("step", payload)
+                    continue
+                outcome = payload or {
+                    "reply": "Sorry, something went wrong. I can create a ticket for our staff.",
+                    "sources": [],
+                    "ticket": None,
+                }
+                ticket = outcome.get("ticket") or created_ticket
+                reply = outcome["reply"]
+                if ticket:
+                    reply = (
+                        f"{reply.rstrip()} Ticket {ticket['ticket_id']} is {ticket['status']}. "
+                        "Our team replies within 24 hours."
+                    )
+                for piece in _chunk_text(reply):
+                    yield _sse("chunk", {"text": piece})
+                yield _sse(
+                    "done",
+                    {"reply": reply, "sources": outcome["sources"], "ticket": ticket},
+                )
+                break
+
+        return StreamingResponse(
+            generate(),
+            media_type="text/event-stream",
+            headers={"Cache-Control": "no-cache"},
+        )
 
     @app.get("/api/tickets")
     def api_tickets(authorization: str | None = Header(default=None)) -> dict[str, Any]:
