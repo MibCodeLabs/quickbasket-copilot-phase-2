@@ -105,7 +105,7 @@ All new tests live in `tests/test_pinecone.py`, pass offline, and use `fake_embe
 - **Index dimension**: fixed at Pinecone index creation; mismatch must surface as a clear error instead of a server-side vector error.
 - **Index readiness**: a newly created serverless index needs a short readiness wait before the first `Index()` call; bound the wait and fail with a clear message.
 - **SDK absence**: `VECTOR_BACKEND=pinecone` without the approved `pinecone` package must raise a clear `ImportError` message, not an unhandled traceback.
-- **Cutoff calibration**: `MIN_SCORE=0.68` was measured on Qdrant; run E1 on Pinecone and record the result before changing it.
+- **Cutoff calibration**: Pinecone cosine scores run higher than Qdrant's, so `MIN_SCORE=0.68` gave E1 20/20 but E2 3/10; `0.72` gives E1 18/20 and E2 9/10 and is the cutoff for Pinecone deployment.
 - **uv in this workspace**: the checkout path contains a colon (`Phase 2:`), which `uv` 0.13.15 rejects as a path segment; run offline tests from a colon-free symlink workspace (e.g. `/tmp/opencode/qbtest`) if needed, without changing the project files.
 - **Pre-existing clock-dependent test**: `tests/test_staff_web.py::test_SW3_tickets_and_overdue_order` fails when the real clock is later than its due-time window; report this honestly and do not change that test as part of this task.
 

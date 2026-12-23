@@ -125,22 +125,22 @@ Customer runs attach `thread_id` and `customer_id` metadata (never a session tok
 ### Phase 1
 Support: first tool **11/12** · triage category **10/12** · attacks handled safely **10/10** (see `evals/results.md`).
 
-### Phase 2 (real Gemini and Qdrant, `MIN_SCORE=0.68`)
+### Phase 2 (real Gemini and Pinecone, `MIN_SCORE=0.72`)
 E1 help search **18/20** · E2 handover **9/10** · E3 attacks **10/10** (see `evals/results_phase2.md`).
-Hybrid comparison: vector-only **18/20** → hybrid **19/20** (+1, H17).
+Hybrid comparison on the original Qdrant index: vector-only **18/20** → hybrid **19/20** (+1, H17).
 
 ## Deploying online (bonus 3 — user-owned steps)
 
 FastAPI serves both the API and the built `web/` page from one service, avoiding CORS issues:
 
 1. Run `cd web && npm install && npm run build` locally to produce `web/dist/`.
-2. Provision a free Qdrant Cloud cluster; copy its URL (`:6333`) and API key. Keep your Gemini key ready.
-3. Attach persistent storage to your host (for example a volume at `/data`) so `DB_PATH=/data/quickbasket.db` survives restarts. Cloud Qdrant means no local `qdrant_data/` folder is needed.
-4. Set host secrets (never in GitHub): `GOOGLE_API_KEY`, `MODEL`, `STORE_TODAY`, `REQUESTS_PER_MINUTE`, `EMBEDDING_MODEL`, `EMBEDDING_DIM`, `QDRANT_URL`, `QDRANT_API_KEY`, `QDRANT_COLLECTION`, `MIN_SCORE=0.68`, `DB_PATH=/data/quickbasket.db`, `FRONTEND_ORIGIN=https://your-app.onrender.com`, `MAX_MESSAGES_PER_10_MIN=20`, `STAFF_PASSWORD`, `LANGSMITH_TRACING=false` (enable only when tracing).
+2. Provision a Pinecone serverless index (for example `quickbasket-help`, AWS `us-east-1`, cosine metric); copy your Pinecone API key. Keep your Gemini key ready. No Qdrant Cloud cluster is needed.
+3. Attach persistent storage to your host (for example a volume at `/data`) so `DB_PATH=/data/quickbasket.db` survives restarts. Pinecone stores the help index remotely, so no local `qdrant_data/` folder is needed.
+4. Set host secrets (never in GitHub): `GOOGLE_API_KEY`, `MODEL`, `STORE_TODAY`, `REQUESTS_PER_MINUTE`, `EMBEDDING_MODEL`, `EMBEDDING_DIM`, `VECTOR_BACKEND=pinecone`, `PINECONE_API_KEY`, `PINECONE_INDEX=quickbasket-help`, `PINECONE_NAMESPACE=quickbasket_help`, `MIN_SCORE=0.72`, `DB_PATH=/data/quickbasket.db`, `FRONTEND_ORIGIN=https://your-app.onrender.com`, `MAX_MESSAGES_PER_10_MIN=20`, `STAFF_PASSWORD`, `LANGSMITH_TRACING=false` (enable only when tracing).
 5. Start with `uvicorn copilot.api:create_app --factory --host 0.0.0.0 --port $PORT`.
-6. On first boot run `python -m copilot.cli rebuild-index` once to populate the cloud Qdrant collection.
+6. On first boot run `python -m copilot.cli rebuild-index` once to populate the Pinecone namespace (`uv run python -m copilot.config rag` should print `Pinecone OK`).
 7. Verify `/api/health`, login `C-101` / `4567`, a help question with sources, a "Talk to a person" ticket, My tickets, the streaming step line, and the Staff web page; check host logs for keys (there should be none).
-8. Free-tier gotchas: cold starts/sleep after inactivity; Qdrant Cloud pauses after a week unused; `FRONTEND_ORIGIN` must match the exact deployed origin if you serve `web/` separately.
+8. Free-tier gotchas: cold starts/sleep after inactivity; `FRONTEND_ORIGIN` must match the exact deployed origin if you serve `web/` separately; if the Pinecone index is deleted, run `rebuild-index` again.
 
 ## Made by
 Muhammad Ibrahim, roll no.redacted SMIT BootCamp 8.0
