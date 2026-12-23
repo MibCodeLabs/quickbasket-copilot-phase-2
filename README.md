@@ -126,7 +126,7 @@ Customer runs attach `thread_id` and `customer_id` metadata (never a session tok
 Support: first tool **11/12** · triage category **10/12** · attacks handled safely **10/10** (see `evals/results.md`).
 
 ### Phase 2 (real Gemini and Pinecone, `MIN_SCORE=0.72`)
-E1 help search **18/20** · E2 handover **9/10** · E3 attacks **10/10** (see `evals/results_phase2.md`).
+E1 help search **18/20** · E2 handover cutoff gives **9/10** unknown questions below `MIN_SCORE` (live score sweep) · E3 attacks **10/10** (see `evals/results_phase2.md` for the full live report and cutoff calibration).
 Hybrid comparison on the original Qdrant index: vector-only **18/20** → hybrid **19/20** (+1, H17).
 
 ## Deploying online (bonus 3 — user-owned steps)
