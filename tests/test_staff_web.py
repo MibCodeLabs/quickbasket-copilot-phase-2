@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -89,11 +90,19 @@ def test_SW2_customer_token_rejected(tmp_path: Path) -> None:
     assert allowed.status_code == 200
 
 
-def test_SW3_tickets_and_overdue_order(tmp_path: Path) -> None:
+def test_SW3_tickets_and_overdue_order(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     """Default list keeps T11 order; overdue view shows overdue tickets first."""
     desk = TicketDesk(db_path=str(tmp_path / "staff.db"))
     desk.create("C-101", "not_found", "Old normal", priority="normal", created_at="2026-12-20T10:00:00")
     desk.create("C-105", "safety", "Fresh urgent", priority="urgent", created_at="2026-12-22T23:00:00")
+    # Freeze the clock relative to the fixed fixtures so the test never goes stale.
+    monkeypatch.setattr(
+        desk,
+        "overdue_tickets",
+        lambda now=None: TicketDesk.overdue_tickets(desk, now=datetime(2026, 12, 22, 23, 30)),
+    )
     client = _client(tmp_path, desk=desk)
     headers = _staff_headers(client)
 

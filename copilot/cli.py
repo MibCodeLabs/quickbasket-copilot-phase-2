@@ -15,7 +15,7 @@ from langgraph.types import Command
 from langsmith import Client
 
 from copilot.agent import _trace_config, build_agent
-from copilot.config import get_embeddings, get_model, get_vector_client
+from copilot.config import get_collection_name, get_embeddings, get_help_backend, get_model
 from copilot.knowledge import build_index
 from copilot.logs import log_event, summarize_logs
 from copilot.store import Store
@@ -186,8 +186,16 @@ def triage(message: str) -> None:
 
 
 def rebuild_index() -> None:
-    """Rebuild the help index and print the page and chunk counts (K5)."""
-    outcome = build_index(get_vector_client(), get_embeddings())
+    """Rebuild the configured help index and print page and chunk counts (K5, V4)."""
+    try:
+        outcome = build_index(
+            get_help_backend(),
+            get_embeddings(),
+            collection=get_collection_name(),
+        )
+    except Exception as exc:
+        print(f"Error: help centre index could not be rebuilt: {exc}")
+        return
     print(f"pages: {outcome['pages']}")
     print(f"chunks: {outcome['chunks']}")
 
