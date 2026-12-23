@@ -188,7 +188,7 @@ Verify this order against the LangChain 1.x middleware docs before coding and te
 ## 10. Working arrangements
 
 - The AI commits locally only. The user pushes branches, opens PRs and merges. After a merge the user confirms, so the next branch can carry the completed row's progress in its own commit per AGENTS.md §10.
-- The user owns `.env`, all keys (Gemini, Qdrant, LangSmith) and every no-AI answer-sheet section; no key is ever pasted into chat.
+- The user owns `.env`, all keys (Gemini, Qdrant, LangSmith, Pinecone for row 24) and every no-AI answer-sheet section; no key is ever pasted into chat.
 
 ## 11. Phase 2 bonuses (rows 18–23; high-level HOW)
 
@@ -202,5 +202,6 @@ Only after rows 11–15 merge. Each code bonus gets its own branch, spec/plan/ta
 | 21 | Staff web page | Staff password from `.env`, staff token, `/api/staff/*` endpoints backed by `TicketDesk`, `approve_refund_ticket` and `reject_refund_ticket`; a React staff view under `web/`. Terminal `staff` commands keep working. | Customer access to staff actions; key exposure |
 | 22 | LangSmith tracing metadata | Verify customer runs carry `customer_id` without tokens (`tests/test_tracing_phase2.py`). Folded into the final docs PR; no screenshot requirement in the repository. | DNS retries to the tracing endpoint |
 | 23 | Deployment online | Documented in the final README; user-owned accounts, host secrets, Qdrant Cloud, persistent SQLite volume and exact `FRONTEND_ORIGIN`. | Ephemeral DB / local Qdrant path on a host |
+| 24 | Pinecone backend switch (client addition) | Add `VECTOR_BACKEND=qdrant|pinecone` (default `qdrant`) and `get_help_backend()` in `config.py`; thin `pinecone_store.py` adapter speaking the existing `knowledge.py` surface (one index, namespace per collection, cosine metric, deterministic upsert); emit `Qdrant OK` / `Pinecone OK` in `config rag`. Keep `get_vector_client()` and Qdrant behaviour unchanged. | Contract drift, cosine score meaning, namespace safety and `MIN_SCORE` calibration |
 
-Test plan: at least one offline test per bonus criterion using fakes; no bonus test calls Gemini or Qdrant Cloud. Exact function names and test tables belong in each bonus's own `plan.md`.
+Test plan: at least one offline test per bonus criterion using fakes; no bonus test calls Gemini, Qdrant Cloud or Pinecone Cloud. Exact function names and test tables belong in each bonus's own `plan.md`.
