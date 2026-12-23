@@ -182,7 +182,7 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 
 ## Phase 2: finish (rows 16–17)
 
-- [ ] P16.1: Branch `docs/readme-phase-2`; add Phase 2 README section, commands, guardrail layers and eval scores | Done when: merged; row 15 progress carried if not already done.
+- [x] P16.1: Branch `docs/readme-phase-2`; add Phase 2 README section, commands, guardrail layers and eval scores | Done when: merged; row 15 progress carried if not already done.
 - [ ] P17.1: Final checks: fresh clone, offline tests, rebuild, backend, web chat, no keys/`.env`/`db/`/`qdrant_data/` on GitHub | Done when: every box ticked by you.
 - [ ] P17.2: You fill the Phase 2 answer sheet and submit | Done when: lead confirms links (no AI on Parts B/C).
 
@@ -194,13 +194,13 @@ Each code bonus uses branch → spec → plan → tasks → tests (red) → code
 - [x] B2 (row 19): Hybrid search — keyword plus vector top 3, E1 comparison vs vector-only | Files: `specs/phase2-bonus-02-hybrid-search/`, `copilot/knowledge.py`, `tests/` | Done when: contract unchanged, offline tests pass, E1 comparison recorded; PR merged.
 - [x] B3 (row 20): Streaming web replies — tool steps and buffered checked text | Files: `specs/phase2-bonus-03-streaming/`, `copilot/api.py`, `web/`, `tests/` | Done when: G6/G7/G3 checks run before display; offline and browser checks pass; PR merged.
 - [x] B4 (row 21): Staff web page — password in `.env`, staff token, `/api/staff/*`, ticket actions | Files: `specs/phase2-bonus-04-staff-web-page/`, `copilot/api.py`, `web/`, `tests/` | Done when: customers cannot reach staff actions; terminal `staff` commands still pass; PR merged.
-- [ ] B5 (row 22): LangSmith tracing — customer run metadata includes `customer_id` without tokens | Files: `copilot/customer_agent.py`, `tests/test_tracing_phase2.py`, final docs PR | Done when: metadata test passes offline; no screenshot requirement in the repository.
+- [x] B5 (row 22): LangSmith tracing — customer run metadata includes `customer_id` without tokens | Files: `copilot/customer_agent.py`, `tests/test_tracing_phase2.py`, final docs PR | Done when: metadata test passes offline; no screenshot requirement in the repository.
 - [ ] B6 (row 23): Deployment online — user-owned steps in final README | Files: final README | Done when: host secrets, cloud Qdrant, persistent DB and exact `FRONTEND_ORIGIN` documented; user executes.
 
 ## Pinecone backend switch (row 24, client addition)
 
-- [ ] P5.1 (V1–V8): Create branch `bonus/phase2-05-pinecone`, add row 24 and the `test_V…` prefix to the umbrella docs, write and check the feature spec, plan and tasks | Files: `specs/main-spec.md`, `specs/main-plan.md`, `specs/main-tasks.md`, `specs/phase2-bonus-05-pinecone/{spec,plan,tasks}.md` | Done when: status `Checked`, master and feature docs agree, committed with no code.
-- [ ] P5.2 (carry-over, AGENTS.md §10): Carry rows 16 and 22 progress from merged PR #12 in its own commit | Files: `specs/main-spec.md`, `specs/main-tasks.md` | Done when: only completed rows ticked and marked ✅ with dated PR #12 entries, commit placed after P5.1 and before tests/code, named in the PR body.
+- [x] P5.1 (V1–V8): Create branch `bonus/phase2-05-pinecone`, add row 24 and the `test_V…` prefix to the umbrella docs, write and check the feature spec, plan and tasks | Files: `specs/main-spec.md`, `specs/main-plan.md`, `specs/main-tasks.md`, `specs/phase2-bonus-05-pinecone/{spec,plan,tasks}.md` | Done when: status `Checked`, master and feature docs agree, committed with no code.
+- [x] P5.2 (carry-over, AGENTS.md §10): Carry rows 16 and 22 progress from merged PR #12 in its own commit | Files: `specs/main-spec.md`, `specs/main-tasks.md` | Done when: only completed rows ticked and marked ✅ with dated PR #12 entries, commit placed after P5.1 and before tests/code, named in the PR body.
 - [ ] P5.3 (V1, V8): Approve and install `pinecone` (`uv add pinecone`), document the new settings in `.env.example` | Files: `pyproject.toml`, `uv.lock`, `.env.example` | Done when: dependency installed and settings documented; offline test count and results unchanged.
 - [ ] P5.4 (V1, V3–V8): Write failing offline `test_V…` tests with an injectable fake Pinecone client | Files: `tests/test_pinecone.py` | Done when: new tests are red, existing Qdrant tests stay green, committed.
 - [ ] P5.5 (V1–V8): Implement `PineconeHelpStore`, `config.get_help_backend()` / `get_collection_name()` / `_backend()`, and `_store_for()` dispatch in `knowledge.py` | Files: `copilot/pinecone_store.py`, `copilot/config.py`, `copilot/knowledge.py` | Done when: all `test_V…` green, Qdrant and hybrid tests unchanged, no model or key created outside config, committed.

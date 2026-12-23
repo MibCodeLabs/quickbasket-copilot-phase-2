@@ -49,13 +49,13 @@ Legend: ☐ Not started · ◐ In progress · ✅ Done (PR merged) · ⛔ Blocke
 | 13 | Tickets and handover (F6) | `specs/phase2-06-tickets/` | `feature/phase2-06-tickets` | T1–T13, X2–X4 | Done | ✓ | ✓ | ✓ | ✓ | [PR #5](https://github.com/MibCodeLabs/quickbasket-copilot-phase-2/pull/5) | ✅ Done (PR #5 merged) |
 | 14 | Customer web chat (F7) | `specs/phase2-07-web-chat/` | `feature/phase2-07-web-chat` | W1–W8 | Done | ✓ | ✓ | ✓ | ✓ | [PR #6](https://github.com/MibCodeLabs/quickbasket-copilot-phase-2/pull/6) | ✅ Done (PR #6 merged) |
 | 15 | Guardrails and evals (F8) | `specs/phase2-08-guardrails-evals/` | `feature/phase2-08-guardrails-evals` | G13–G18, E1–E3 | Done | ✓ | ✓ | ✓ | ✓ | [PR #7](https://github.com/MibCodeLabs/quickbasket-copilot-phase-2/pull/7) | ✅ Done (PR #7 merged) |
-| 16 | Phase 2 README and results | repo root `README.md`, `evals/results_phase2.md` | `docs/readme-phase-2` | Assignment Part 7, E1–E3 | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started |
+| 16 | Phase 2 README and results | repo root `README.md`, `evals/results_phase2.md` | `docs/readme-phase-2` | Assignment Part 7, E1–E3 | Done | ✓ | ✓ | ✓ | ✓ | [PR #12](https://github.com/MibCodeLabs/quickbasket-copilot/pull/12) | ✅ Done (PR #12 merged) |
 | 17 | Final checks and submission | repo root | user-owned | Assignment Part 7 final check, answer sheet | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ⛔ User-owned — no AI on the answer sheet |
 | 18 | Reply-time targets (bonus 5) | `specs/phase2-bonus-01-reply-time-targets/` | `bonus/phase2-01-reply-time-targets` | Assignment Part 6 bonus | Done | ✓ | ✓ | ✓ | ✓ | [PR #8](https://github.com/MibCodeLabs/quickbasket-copilot-phase-2/pull/8) | ✅ Done (PR #8 merged) |
 | 19 | Hybrid search (bonus 4) | `specs/phase2-bonus-02-hybrid-search/` | `bonus/phase2-02-hybrid-search` | Assignment Part 6 bonus | Done | ✓ | ✓ | ✓ | ✓ | [PR #9](https://github.com/MibCodeLabs/quickbasket-copilot-phase-2/pull/9) | ✅ Done (PR #9 merged) |
 | 20 | Streaming web replies (bonus 1) | `specs/phase2-bonus-03-streaming/` | `bonus/phase2-03-streaming` | Assignment Part 6 bonus | Done | ✓ | ✓ | ✓ | ✓ | [PR #10](https://github.com/MibCodeLabs/quickbasket-copilot-phase-2/pull/10) | ✅ Done (PR #10 merged) |
 | 21 | Staff web page (bonus 2) | `specs/phase2-bonus-04-staff-web-page/` | `bonus/phase2-04-staff-web-page` | Assignment Part 6 bonus | Done | ✓ | ✓ | ✓ | ✓ | [PR #11](https://github.com/MibCodeLabs/quickbasket-copilot-phase-2/pull/11) | ✅ Done (PR #11 merged) |
-| 22 | LangSmith tracing metadata (bonus 6) | final docs PR | `docs/readme-phase-2` | Assignment Part 6 bonus | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started — metadata test in final docs PR; no screenshot requirement |
+| 22 | LangSmith tracing metadata (bonus 6) | final docs PR | `docs/readme-phase-2` | Assignment Part 6 bonus | Done | ✓ | ✓ | ✓ | ✓ | [PR #12](https://github.com/MibCodeLabs/quickbasket-copilot/pull/12) | ✅ Done (PR #12 merged; metadata test, no screenshots) |
 | 23 | Deployment online (bonus 3) | final docs PR (steps only) | user-owned | Assignment Part 6 bonus | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ⛔ User-owned — external accounts and keys |
 | 24 | Switchable Pinecone vector backend (client addition) | `specs/phase2-bonus-05-pinecone/` | `bonus/phase2-05-pinecone` | V1–V8 | Checked | ☐ | ☐ | ☐ | ☐ | not open | ◐ In progress |
 
@@ -65,7 +65,7 @@ Notes on the table:
 - **Approval gates:** ask before installing any package (row 0 uv setup; row 9 `langchain-qdrant` and `langchain-text-splitters`). The user owns `.env` and all keys (Gemini, Qdrant, LangSmith) and fills every no-AI answer-sheet section; never ask them to paste a key into chat. The user also owns push, PRs and merges; the AI commits locally only.
 - The assignment numbers bonuses 1–6 in a different order (triage, change card, backend, frontend, tracing, GitHub check). The `#` column here is the **build order we agreed**, while the folder numbers follow it, so nothing is ambiguous.
 - `A1` means the AGENTS.md checklist from Part 5.1 of the assignment.
-- Phase 1 rows 0–8 and 10 are ✅; Phase 1 row 9 was repurposed as the Phase 2 change request and is now ✅; Phase 2 rows 11–15 and bonus rows 18–21 are ✅, while rows 16, 17, 22 and 23 remain ☐ until their PRs/user actions complete. Progress is updated truthfully as each PR merges.
+- Phase 1 rows 0–8 and 10 are ✅; Phase 1 row 9 was repurposed as the Phase 2 change request and is now ✅; Phase 2 rows 11–16 and bonus rows 18–22 are ✅, while rows 17 and 23 remain ☐ until their user actions complete, and row 24 is in progress. Progress is updated truthfully as each PR merges.
 
 ## 3. Shared quality rules (every feature must follow)
 
@@ -198,3 +198,5 @@ Phase 1 tool inputs are fixed: `get_order(order_id)`, `find_products(query)`, `c
 - 2026-12-22 (row 20): streaming web replies merged via [PR #10](https://github.com/MibCodeLabs/quickbasket-copilot-phase-2/pull/10); progress carried into `bonus/phase2-04-staff-web-page` per AGENTS.md §10 after that branch's spec, plan and tasks commits.
 - 2026-12-22 (row 21): staff web page merged via [PR #11](https://github.com/MibCodeLabs/quickbasket-copilot-phase-2/pull/11); progress carried into `docs/readme-phase-2` per AGENTS.md §10.
 - 2026-12-22 (screenshot cleanup): removed the repository's screenshot deliverable (option B) — `README.md`, `tests/test_tracing.py`, `specs/08-tracing/`, row 22 and answer-sheet map. Screenshots are answer-sheet evidence only and are not required by GitHub or CI; deliberate deviation from the Phase 1 assignment's Part 8 screenshot clause.
+- 2026-12-23 (row 16): Phase 2 README and results merged via [PR #12](https://github.com/MibCodeLabs/quickbasket-copilot/pull/12); progress carried into `bonus/phase2-05-pinecone` per AGENTS.md §10 after its spec, plan and tasks commits.
+- 2026-12-23 (row 22): LangSmith tracing metadata merged via [PR #12](https://github.com/MibCodeLabs/quickbasket-copilot/pull/12); progress carried into `bonus/phase2-05-pinecone` per AGENTS.md §10 after its spec, plan and tasks commits.
