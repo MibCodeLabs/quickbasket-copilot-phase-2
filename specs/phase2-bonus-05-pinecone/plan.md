@@ -91,7 +91,7 @@ All new tests live in `tests/test_pinecone.py`, pass offline, and use `fake_embe
 | `test_V4_a_rebuild_twice_is_idempotent` | V4 | Two rebuilds → identical `pages`/`chunks`, deterministic IDs, same vector count, other namespace untouched. |
 | `test_V4_b_metadata_is_flat_and_complete` | V4 | Delivery fee chunk metadata has `text`, `source`, `file`, `title`, `heading`, all flat strings. |
 | `test_V5_a_delivery_fee_question_finds_fee_section` | V5, K6 | Real help pages indexed in fake Pinecone → "How much is delivery?" returns ≤3 results best first with the Rs 150 fee section. |
-| `test_V5_b_hybrid_boost_applies_on_pinecone` | V5, H1 | Canned candidates 0.80/no overlap, 0.78/no overlap, 0.70/full overlap → 0.775 ranks second, ahead of 0.78. |
+| `test_V5_b_hybrid_boost_applies_on_pinecone` | V5, H1 | Canned candidates 0.80/no overlap, 0.78/full overlap, 0.70/full overlap → final scores 0.80, 0.835, 0.775; 0.78 ranks first. |
 | `test_V6_a_cutoff_is_inclusive` | V6, K7 | Best scores 0.61 / 0.60 / 0.59 at cutoff 0.6 → found, found, not found with empty results. |
 | `test_V7_a_pinecone_failure_returns_clear_error` | V7, K8 | Fake query raises connection error → `found` false, empty results, clear `error`, no exception. |
 | `test_V7_b_rebuild_failure_prints_clear_error` | V7, K8-b | Fake `create_index` raises → `cli.rebuild_index` prints an error and returns without raising. |
