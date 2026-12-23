@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import sys
+from typing import Any
 
 from dotenv import load_dotenv
 from langchain.chat_models import init_chat_model
@@ -17,6 +18,11 @@ DEFAULT_REQUESTS_PER_MINUTE = 6
 DEFAULT_EMBEDDING_MODEL = "gemini-embedding-001"
 DEFAULT_EMBEDDING_DIM = 768
 DEFAULT_QDRANT_PATH = "qdrant_data"
+DEFAULT_VECTOR_BACKEND = "qdrant"
+DEFAULT_COLLECTION = "quickbasket_help"
+DEFAULT_PINECONE_INDEX = "quickbasket-help"
+DEFAULT_PINECONE_CLOUD = "aws"
+DEFAULT_PINECONE_REGION = "us-east-1"
 MAX_RETRIES = 3
 
 
@@ -126,14 +132,71 @@ def get_vector_client() -> QdrantClient:
     return QdrantClient(path=_setting("QDRANT_PATH", DEFAULT_QDRANT_PATH))
 
 
+def _backend() -> str:
+    """Return the selected vector backend, or raise a clear configuration error."""
+    name = _setting("VECTOR_BACKEND", DEFAULT_VECTOR_BACKEND).lower()
+    if name not in ("qdrant", "pinecone"):
+        raise ValueError(f"VECTOR_BACKEND must be 'qdrant' or 'pinecone', got {name!r}.")
+    return name
+
+
+def get_collection_name() -> str:
+    """Return the collection or Pinecone namespace named in the settings."""
+    if _backend() == "pinecone":
+        return _setting("PINECONE_NAMESPACE") or _setting("QDRANT_COLLECTION", DEFAULT_COLLECTION)
+    return _setting("QDRANT_COLLECTION", DEFAULT_COLLECTION)
+
+
+def get_help_backend() -> Any:
+    """Build the configured vector backend for help indexing and search.
+
+    Qdrant stays the default and returns ``get_vector_client()`` so the Phase 2
+    contract is unchanged. ``VECTOR_BACKEND=pinecone`` builds the Pinecone
+    adapter using keys read only here from ``.env`` (G18).
+    """
+    if _backend() == "qdrant":
+        return get_vector_client()
+    try:
+        from copilot.pinecone_store import PineconeHelpStore
+    except ImportError as exc:
+        raise ImportError(
+            "VECTOR_BACKEND=pinecone needs the pinecone package: run 'uv add pinecone'."
+        ) from exc
+    return PineconeHelpStore(
+        api_key=_setting("PINECONE_API_KEY"),
+        index_name=_setting("PINECONE_INDEX", DEFAULT_PINECONE_INDEX),
+        cloud=_setting("PINECONE_CLOUD", DEFAULT_PINECONE_CLOUD),
+        region=_setting("PINECONE_REGION", DEFAULT_PINECONE_REGION),
+        embeddings=get_embeddings(),
+    )
+
+
 def rag() -> None:
-    """Make one real embedding and check the configured Qdrant store."""
+    """Make one real embedding and check the configured vector store."""
+    try:
+        backend = _backend()
+    except ValueError as exc:
+        print(f"Configuration error: {exc}")
+        return
     try:
         vector = get_embeddings().embed_query("QuickBasket copilot ready.")
     except Exception as exc:
         print(f"Embedding error: {exc}")
         return
     print(len(vector))
+    if backend == "pinecone":
+        try:
+            store = get_help_backend()
+            if store.index_exists():
+                print("Pinecone OK")
+            else:
+                print(
+                    f"Pinecone index {store.index_name} is missing; "
+                    "run 'python -m copilot.cli rebuild-index'."
+                )
+        except Exception as exc:
+            print(f"Pinecone error: {exc}")
+        return
     try:
         get_vector_client().get_collections()
     except Exception as exc:

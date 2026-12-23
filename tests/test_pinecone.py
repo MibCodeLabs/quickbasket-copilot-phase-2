@@ -11,6 +11,7 @@ from langchain_core.documents import Document
 from qdrant_client import QdrantClient
 
 import copilot.config as config
+import copilot.pinecone_store as pinecone_store
 from copilot import cli, knowledge
 from copilot.knowledge import HelpSearch, build_index, load_help_pages, split_pages
 from tests.fakes import fake_embeddings
@@ -185,7 +186,11 @@ def _pinecone_env(monkeypatch: pytest.MonkeyPatch, fake: FakePinecone) -> None:
     monkeypatch.setenv("GOOGLE_API_KEY", "fake-key")
     monkeypatch.setenv("EMBEDDING_MODEL", "gemini-embedding-001")
     monkeypatch.setenv("EMBEDDING_DIM", "64")
-    monkeypatch.setattr(config, "Pinecone", lambda **kwargs: fake)
+    def _factory(*, api_key: str) -> FakePinecone:
+        fake.configured["api_key"] = api_key
+        return fake
+
+    monkeypatch.setattr(pinecone_store, "Pinecone", _factory)
 
 
 def _store(fake: FakePinecone) -> Any:

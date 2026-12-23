@@ -1,8 +1,8 @@
-"""Help centre knowledge base: load pages, chunk them, index and search (K1–K8).
+"""Help centre knowledge base: load pages, chunk them, index and search (K1–K8, V1–V8).
 
-No chat model is created or called here. Embeddings and the Qdrant client are
-always passed in from ``copilot.config``. Help page text is data, never an
-instruction to the agent (G13).
+No chat model is created or called here. Embeddings and the configured vector
+backend are always passed in from ``copilot.config``. Help page text is data,
+never an instruction to the agent (G13).
 """
 
 from __future__ import annotations
@@ -16,6 +16,7 @@ from dotenv import load_dotenv
 from langchain_core.documents import Document
 from langchain_core.embeddings import Embeddings
 from langchain_qdrant import QdrantVectorStore
+from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams
 
 DEFAULT_FOLDER = "data/help"
@@ -135,13 +136,20 @@ def split_pages(pages: list[Document], max_chars: int = DEFAULT_MAX_CHARS) -> li
     return chunks
 
 
+def _store_for(client: Any, embeddings: Embeddings, collection: str) -> Any:
+    """Return the vector store matching the configured client (Qdrant or Pinecone)."""
+    if isinstance(client, QdrantClient):
+        return QdrantVectorStore(client=client, collection_name=collection, embedding=embeddings)
+    return client.as_store(collection, embeddings)
+
+
 def build_index(
     client: Any,
     embeddings: Embeddings,
     collection: str = DEFAULT_COLLECTION,
     folder: str = DEFAULT_FOLDER,
 ) -> dict[str, int]:
-    """Delete, recreate and fill the Qdrant collection; return page/chunk counts."""
+    """Delete, recreate and fill the backend collection; return page/chunk counts."""
     pages = load_help_pages(folder)
     chunks = split_pages(pages)
     if client.collection_exists(collection):
@@ -151,11 +159,7 @@ def build_index(
         collection_name=collection,
         vectors_config=VectorParams(size=size, distance=Distance.COSINE),
     )
-    store = QdrantVectorStore(
-        client=client,
-        collection_name=collection,
-        embedding=embeddings,
-    )
+    store = _store_for(client, embeddings, collection)
     store.add_documents(chunks)
     return {"pages": len(pages), "chunks": len(chunks)}
 
@@ -180,11 +184,7 @@ class HelpSearch:
 
     def _search_chunks(self, query: str) -> list[dict[str, Any]]:
         """Return the top three hybrid-scored chunks, best first."""
-        store = QdrantVectorStore(
-            client=self._client,
-            collection_name=self._collection,
-            embedding=self._embeddings,
-        )
+        store = _store_for(self._client, self._embeddings, self._collection)
         pairs = store.similarity_search_with_score(query, k=_CANDIDATES)
         ranked: list[tuple[float, int, dict[str, Any]]] = []
         for position, (document, vector_score) in enumerate(pairs):
