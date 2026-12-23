@@ -175,6 +175,7 @@ class FakePinecone:
 
 def _pinecone_env(monkeypatch: pytest.MonkeyPatch, fake: FakePinecone) -> None:
     """Point config at the fake Pinecone client with no external calls."""
+    monkeypatch.setattr(config, "load_dotenv", lambda *args: None)
     monkeypatch.setenv("VECTOR_BACKEND", "pinecone")
     monkeypatch.setenv("PINECONE_API_KEY", API_KEY)
     monkeypatch.setenv("PINECONE_INDEX", INDEX_NAME)
@@ -212,6 +213,7 @@ def _result(source: str, score: float) -> dict[str, Any]:
 
 def test_V1_a_default_backend_is_qdrant(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     """Qdrant stays the default and get_vector_client() keeps its Qdrant contract."""
+    monkeypatch.setattr(config, "load_dotenv", lambda *args: None)
     monkeypatch.delenv("VECTOR_BACKEND", raising=False)
     monkeypatch.setenv("QDRANT_URL", "")
     monkeypatch.setenv("QDRANT_PATH", str(tmp_path / "qdrant"))
