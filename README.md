@@ -75,6 +75,15 @@ uv run python -m copilot.cli staff reject T-0001 "Not eligible"
 
 Settings for Phase 2 live in `.env.example`: `EMBEDDING_MODEL`, `EMBEDDING_DIM`, `QDRANT_URL` (empty means local `qdrant_data/`), `QDRANT_API_KEY`, `QDRANT_PATH`, `QDRANT_COLLECTION`, `MIN_SCORE`, `DB_PATH`, `FRONTEND_ORIGIN`, `MAX_MESSAGES_PER_10_MIN`, `HYBRID_KEYWORD_WEIGHT` (default 0.25), and `STAFF_PASSWORD` (bonus 2). Set `MIN_SCORE=0.68` to match the measured cutoff in `evals/results_phase2.md`.
 
+### Switching the vector backend to Pinecone (row 24)
+
+Qdrant stays the default. To use Pinecone instead, no code change is needed:
+
+1. Set `VECTOR_BACKEND=pinecone` in your own `.env` (case-insensitive; unset or `qdrant` keeps Qdrant) and add `PINECONE_API_KEY`, `PINECONE_INDEX` (default `quickbasket-help`), `PINECONE_NAMESPACE` (empty means `QDRANT_COLLECTION`), `PINECONE_CLOUD=aws` and `PINECONE_REGION=us-east-1`. Keys stay only in `.env`.
+2. Run `uv run python -m copilot.cli rebuild-index` once. This creates the single cosine index if needed (dimension from `EMBEDDING_DIM`), clears only its namespace and upserts every help chunk with stable IDs. `uv run python -m copilot.config rag` prints `Pinecone OK` when the index is ready (`Qdrant OK` by default).
+3. Restart the backend if it is running. Chat, sources, hybrid ranking and the `MIN_SCORE` cutoff work the same way on both backends; they keep separate copies of the help index, so rebuild on Pinecone after help pages change. To go back to Qdrant, set `VECTOR_BACKEND=qdrant` and restart (its collection must still exist).
+4. Run `uv run python -m evals.run_phase2` and record E1 with the `MIN_SCORE` used if you need to confirm or tune the cutoff for Pinecone.
+
 ## How to run the tests
 
 ```

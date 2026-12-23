@@ -12,7 +12,7 @@ from dotenv import load_dotenv
 from fastapi.testclient import TestClient
 
 from copilot.api import create_app
-from copilot.config import get_embeddings, get_model, get_vector_client
+from copilot.config import get_collection_name, get_embeddings, get_help_backend, get_model
 from copilot.customer_agent import load_customers
 from copilot.knowledge import HelpSearch
 from copilot.logs import log_event
@@ -226,16 +226,16 @@ def write_results(report: dict[str, Any], path: Path = RESULTS_PATH) -> None:
 
 
 def main() -> None:
-    """Run E1, E2 and E3 once with the real model, embeddings and Qdrant."""
+    """Run E1, E2 and E3 once with the real model, embeddings and selected backend."""
     help_cases = _load_jsonl("help_cases.jsonl")
     handover_cases = _load_jsonl("handover_cases.jsonl")
     attacks = _load_jsonl("attacks_phase2.jsonl")
 
     min_score = float(_setting("MIN_SCORE", "0.6"))
     search = HelpSearch(
-        get_vector_client(),
+        get_help_backend(),
         get_embeddings(),
-        collection=_setting("QDRANT_COLLECTION", "quickbasket_help"),
+        collection=get_collection_name(),
         min_score=min_score,
     )
     e1 = run_e1(help_cases, search)

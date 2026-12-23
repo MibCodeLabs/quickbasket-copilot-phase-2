@@ -25,7 +25,7 @@ from langsmith import Client
 from pydantic import BaseModel
 
 from copilot.agent import _trace_config, build_agent
-from copilot.config import get_embeddings, get_model, get_vector_client
+from copilot.config import get_collection_name, get_embeddings, get_help_backend, get_model
 from copilot.customer_agent import (
     build_customer_agent,
     chat_once,
@@ -251,9 +251,9 @@ def create_app(
             from copilot.knowledge import HelpSearch
 
             search = HelpSearch(
-                get_vector_client(),
+                get_help_backend(),
                 get_embeddings(),
-                collection=_setting("QDRANT_COLLECTION", "quickbasket_help"),
+                collection=get_collection_name(),
                 min_score=float(_setting("MIN_SCORE", "0.6")),
             )
         return search
