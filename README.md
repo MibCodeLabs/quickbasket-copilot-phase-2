@@ -90,7 +90,7 @@ Qdrant stays the default. To use Pinecone instead, no code change is needed:
 uv run pytest
 ```
 
-197 tests pass offline. Tests use `tests/fakes.py`, `fake_embeddings()`, `memory_qdrant()` and `TestClient`; none makes a real API call or needs `.env`. The LangSmith pytest plugin is disabled for the suite, so test runs produce no network/403 noise; tracing still works in the chat and API.
+210 tests pass offline. Tests use `tests/fakes.py`, `fake_embeddings()`, `memory_qdrant()` and `TestClient`; none makes a real API call or needs `.env`. The LangSmith pytest plugin is disabled for the suite, so test runs produce no network/403 noise; tracing still works in the chat and API.
 
 ## LangSmith tracing (bonus)
 
